@@ -27,6 +27,11 @@
    */
   --page-max-width: 94.5rem; /* 1512 */
 
+  /*
+   * Home side margin (Tailwind: section-x). 12px below md; fluid from md up.
+   */
+  --section-x: 12px;
+
   /* Every hover transition on the site (Tailwind: duration-hover). */
   --duration-hover: 200ms;
 
@@ -88,6 +93,8 @@
 
 @media screen(md) {
   :root {
+    --section-x: clamp(24px, 6.5vw, 96px);
+
     --text-h1-size: var(--scale-h1-size);
     --text-h1-leading: var(--scale-h1-leading);
     --text-h2-size: var(--scale-h2-size);

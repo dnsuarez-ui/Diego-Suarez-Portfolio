@@ -93,7 +93,7 @@ export default function About() {
           <FadeUp delay={0.15} className="min-w-0 flex-[0_1_min(100%,428px)]">
             <motion.div
               style={{ y: sidebarY }}
-              className="flex flex-col justify-between gap-8 bg-surface p-8"
+              className="flex flex-col justify-between gap-8 bg-surface p-8 max-md:p-6"
             >
               <div className="flex flex-col gap-6">
                 <h3 className="font-sans font-semibold text-headline text-off-white">
@@ -114,10 +114,20 @@ export default function About() {
                   <span className="font-sans font-normal text-body3 text-off-white">
                     Also worked with:
                   </span>
-                  <div className="flex flex-wrap items-center justify-between gap-6">
+                  {/* One row, always: when it's narrower than the logos' own sizes, they
+                      shrink together, each in proportion to its width (flex-shrink weighs
+                      by size), and keep their aspect ratio. Never larger than their own size. */}
+                  <div className="flex items-center justify-between gap-6">
                     {logos.map((logo) => (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img key={logo.src} src={logo.src} alt={logo.alt} width={logo.w} height={logo.h} />
+                      <img
+                        key={logo.src}
+                        src={logo.src}
+                        alt={logo.alt}
+                        width={logo.w}
+                        height={logo.h}
+                        className="min-w-0 h-auto"
+                      />
                     ))}
                   </div>
                 </div>
