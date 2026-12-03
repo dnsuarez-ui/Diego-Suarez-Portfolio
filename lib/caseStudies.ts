@@ -53,6 +53,16 @@ export const caseStudies: CaseStudySummary[] = [
     thumbnail: '/images/case-study/every-brand/every-brand-thumb.webp',
     isProtected: true,
   },
+  {
+    slug: 'dairy-farm',
+    number: '05',
+    title: 'A better starting point for the day',
+    industry: 'Agriculture Technology · Dairy Farming · SaaS · B2B',
+    year: '2026',
+    roles: ['UX/UI Design', 'Product Design', 'User Research'],
+    thumbnail: '/images/case-study/dairy-farm/dairy-farm-thumb.webp',
+    isProtected: true,
+  },
 ]
 
 export function getCaseStudy(slug: string): CaseStudySummary {

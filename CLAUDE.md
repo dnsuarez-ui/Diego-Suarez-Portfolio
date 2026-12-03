@@ -249,6 +249,7 @@ Current case studies:
 - **rental-modernization** — protected, and the reference pattern for everything new
 - **rental-modernization-2** — protected, second chapter of the same car-rental project ("Making every step easier")
 - **every-brand** — protected, white-label wealth program ("One platform, every brand"); its right column is built around `BrandSwitcher`
+- **dairy-farm** — protected, farm management landing page redesign ("A better starting point for the day")
 
 **`MobilePopup`** — mounted by `CaseStudyPageShell`, so every case study gets it. Below `md` only (`md:hidden`). Floating box 8px from the screen sides and 32px from the bottom: `pure-black`, padding 8, `shadow-comment`; title `body1` bold and text `body3`, both `off-white`; full-width `PrimaryAction` "Got it!". Shown every time a case study opens; closes on "Got it!" or the user's first scroll (it ignores the shell's own scroll reset). Copy in `docs/CONTENT.md`.
 
