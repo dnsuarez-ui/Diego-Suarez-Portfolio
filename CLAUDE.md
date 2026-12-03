@@ -171,6 +171,8 @@ Where they're used: `h1` hero "complex"/"obvious" · `h2` hero "I make products 
 
 Base-8 scale: 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64 / 72 / 80 — expressed fluidly.
 
+Home side margin (`section-x`, value in `--section-x` in `globals.css`): **12px below `md`**, fluid `clamp(24px, 6.5vw, 96px)` from `md` up.
+
 ### Components — mirror Figma
 
 Every Figma component that exists in code is **one** shared component with the **Figma name**, built to the Figma spec — never restyled inline at the call site. `className` on these is for layout only (width, flex), never color, type or spacing.
@@ -214,14 +216,14 @@ The one exception: while `EmbedModal` is open, the native system cursor takes ov
 
 - **Hero entrance** (once on load): tagline lines at 0.3s / 0.7s / 1.1s, pause, photo 1.9s, metadata 2.3s (80ms stagger), Proof indicator 2.7s, nav 3.0s.
 - **"complex" hover:** self-correcting typography. Characters substitute one at a time (40–60ms apart) and always resolve back to `complex`. Cooldown 2000ms. No glitch, shake, flash or movement.
-- **Photo magnetic parallax:** factor **0.25 desktop / 0.06 mobile**. Moves opposite the cursor, returns to center on leave.
+- **Photo parallax — desktop only.** Gated by `useFinePointer()` (capability, not width); on touch devices the photo is static, with no scroll or magnetic movement. Two effects: **magnetic** — the image moves opposite the cursor, up to 8px, smoothed (lerp 0.08), and returns to center on leave; **scroll** — the photo moves at 0.25× the scroll, smoothed (lerp 0.06).
 - **Proof arrow:** extends downward and shifts to `accent-orange`, then returns. Looping. `transform-origin: top center`.
 - **Film grain:** fixed full-page overlay, `pointer-events: none`, opacity **0.055**.
 - **Page transition (home ↔ case study):** 1.2s total — 0.5s fade out, 0.3s hold on black, 0.4s fade in with the background transitioning black → off-white simultaneously.
 - **Scroll reveals (case study right column):** opacity 0→1, y 8→0, 0.5s easeOut, `useInView` once, 80ms stagger within a section — implemented via the shared `FadeUp` component (see 3.1), never a one-off `motion.div`. The left column never animates on scroll.
 - **Protected work unlock:** locked content fades out → container expands → unlocked content fades in → cards stagger in. Lock reverses the sequence.
 
-- **Hover — one duration, everywhere: 200ms**, via the `duration-hover` token (`--duration-hover` in `globals.css`). Every hover transition on the site uses it — buttons, cards, images, links and their underlines, tooltips, the custom cursor. Never write a hover duration by hand (`duration-150`, `duration-[300ms]`…).
+- **Hover — one duration, everywhere: 200ms**, via the `duration-hover` token (`--duration-hover` in `globals.css`). Every hover transition on the site uses it — buttons, cards, images, links and their underlines, tooltips, the custom cursor. Never write a hover duration by hand (`duration-150`, `duration-[300ms]`…). Hover states only exist on devices that can hover: `future.hoverOnlyWhenSupported` in `tailwind.config.ts` wraps every `hover:` variant in `(hover: hover) and (pointer: fine)`, so a tap or scroll on touch never leaves one stuck on.
 - **`MobilePopup`:** enters with the page (`ENTER_TRANSITION`, opacity 0→1 and y 16→0); exits in 0.25s easeIn (opacity →0, y →16).
 
 **Motion rules:** no cursor trails, no bounce or spring physics, no parallax beyond what's listed, no animation not specified here.

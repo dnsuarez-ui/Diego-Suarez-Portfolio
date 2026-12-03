@@ -20,13 +20,22 @@ Tagline:
 > *complex* products
 > feel **obvious.**
 
-Metadata grid — two columns of three:
+Metadata grid — three columns of two (the design at full size):
+
+| | | |
+|---|---|---|
+| Based in Argentina | 15+ years designing for humans | Craft-obsessed |
+| Working remotely | From graphic design to product strategy | Curiosity-driven |
+
+When the three don't fit side by side, the same lines regroup into two columns of three (a column never wraps under the others):
 
 | | |
 |---|---|
 | Based in Argentina | 15+ years designing for humans |
 | Working remotely | From graphic design to product strategy |
 | Craft-obsessed | Curiosity-driven |
+
+When even two don't fit, those two groups stack.
 
 Scroll indicator: `Proof ↓`
 

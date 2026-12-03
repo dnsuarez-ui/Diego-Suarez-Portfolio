@@ -69,7 +69,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
   }
 
   return (
-    <div className="bg-surface border border-border-dark py-6 pl-2 pr-10">
+    <div className="bg-surface border border-border-dark py-6 pl-2 pr-10 max-md:px-6">
       <AnimatePresence mode="wait" initial={false}>
         {unlocked ? (
           <motion.div
@@ -79,7 +79,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
-            <div className="flex flex-wrap items-start gap-stack-md max-md:justify-center">
+            <div className="flex flex-wrap items-start gap-stack-md">
               <div className="flex items-start gap-4 min-w-0 flex-[1_1_min(100%,320px)] max-md:flex-col">
                 <span
                   className="material-symbols-sharp text-[16px] shrink-0 text-light-gray mt-1"
@@ -102,7 +102,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
 
               <div className="w-[2px] self-stretch bg-border-dark max-md:hidden" />
 
-              <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center">
+              <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center max-md:items-start">
                 <PrimaryAction onClick={handleLock} className="w-full">
                   Lock Access
                 </PrimaryAction>
@@ -117,7 +117,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2, ease: 'easeOut' }}
           >
-            <div className="flex flex-wrap items-start gap-stack-md max-md:justify-center">
+            <div className="flex flex-wrap items-start gap-stack-md">
               <div className="flex items-start gap-4 min-w-0 flex-[1_1_min(100%,320px)] max-md:flex-col">
                 <span
                   className="material-symbols-sharp text-[16px] shrink-0 text-light-gray mt-1"
@@ -141,7 +141,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
 
               <div className="w-[2px] self-stretch bg-border-dark max-md:hidden" />
 
-              <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center">
+              <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center max-md:items-start">
                 <form onSubmit={handleUnlock} className="flex items-center gap-1 w-full max-w-[241px]">
                   <MotionTextInput
                     type="password"
@@ -166,7 +166,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
                   </p>
                 )}
 
-                <p className="flex flex-wrap items-center justify-center gap-2 font-sans font-normal text-body3 text-off-white">
+                <p className="flex flex-wrap items-center justify-center gap-2 font-sans font-normal text-body3 text-off-white max-md:justify-start">
                   <span>Need access?</span>
                   <TertiaryAction href="#contact">Contact me</TertiaryAction>
                 </p>

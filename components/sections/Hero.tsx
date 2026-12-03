@@ -1,47 +1,146 @@
-'use client'
-
-import { useEffect, useRef } from 'react'
-import { motion, useAnimate, useScroll, useTransform, useMotionValue, stagger } from 'framer-motion'
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from 'react'
+import { motion, useAnimate, useScroll, useMotionValue, stagger } from 'framer-motion'
 import Image from 'next/image'
 import ComplexWord from '@/components/ui/ComplexWord'
 import Icon from '@/components/ui/Icon'
+import { useFinePointer } from '@/lib/useFinePointer'
 
-// Two columns of three: where/how I work, then background.
-const metadata = [
-  ['Based in Argentina', 'Working remotely', 'Craft-obsessed'],
-  ['15+ years designing for humans', 'From graphic design to product strategy', 'Curiosity-driven'],
-]
+// Six lines, in reading order. The design is three columns of two. When those
+// don't fit side by side, the same lines regroup into two columns of three —
+// a column is never left to wrap under the others — and when even two don't
+// fit, those two groups stack.
+const metadataLines = [
+  'Based in Argentina',
+  'Working remotely',
+  '15+ years designing for humans',
+  'From graphic design to product strategy',
+  'Craft-obsessed',
+  'Curiosity-driven',
+] as const
+
+type ColumnCount = 1 | 2 | 3
+/** Indexes into metadataLines, one array per group, top to bottom. */
+type MetadataGroups = readonly (readonly number[])[]
+
+const THREE_COLUMNS: MetadataGroups = [[0, 1], [2, 3], [4, 5]]
+const TWO_COLUMNS: MetadataGroups = [[0, 1, 4], [2, 3, 5]]
+
+const METADATA_GROUPS: Record<ColumnCount, MetadataGroups> = {
+  3: THREE_COLUMNS,
+  2: TWO_COLUMNS,
+  1: TWO_COLUMNS, // the two groups, stacked
+}
+
+const METADATA_GRID_COLUMNS: Record<ColumnCount, string> = {
+  3: 'grid-cols-[repeat(3,max-content)]',
+  2: 'grid-cols-[repeat(2,max-content)]',
+  1: 'grid-cols-[minmax(0,1fr)]',
+}
+
+interface MetadataPlacement {
+  style: CSSProperties
+  /** First line of a stacked group (one column only): group spacing above it. */
+  startsStackedGroup: boolean
+}
+
+function metadataPlacement(columnCount: ColumnCount, line: number): MetadataPlacement {
+  const groups = METADATA_GROUPS[columnCount]
+  let rowsBefore = 0
+  for (let group = 0; group < groups.length; group++) {
+    const row = groups[group].indexOf(line)
+    if (row !== -1) {
+      if (columnCount === 1) {
+        return {
+          style: { gridColumn: 1, gridRow: rowsBefore + row + 1 },
+          startsStackedGroup: group > 0 && row === 0,
+        }
+      }
+      return { style: { gridColumn: group + 1, gridRow: row + 1 }, startsStackedGroup: false }
+    }
+    rowsBefore += groups[group].length
+  }
+  return { style: {}, startsStackedGroup: false }
+}
+
+/**
+ * How many metadata columns fit, measured — never a breakpoint. `measureRef`
+ * holds an invisible copy of the lines at their natural (unwrapped) width;
+ * both it and the grid are observed, so a resize or the web font arriving
+ * re-evaluates. Lines keep their DOM nodes across layouts (only grid
+ * placement changes), so the entrance animation is never lost.
+ */
+function useMetadataColumnCount(
+  gridRef: RefObject<HTMLDivElement>,
+  measureRef: RefObject<HTMLDivElement>
+): ColumnCount {
+  const [columnCount, setColumnCount] = useState<ColumnCount>(3)
+
+  useEffect(() => {
+    const grid = gridRef.current
+    const measure = measureRef.current
+    if (!grid || !measure) return
+
+    const measured = Array.from(measure.children)
+
+    const update = () => {
+      const widths = measured.map((el) => el.getBoundingClientRect().width)
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0
+      const available = grid.getBoundingClientRect().width
+      const fits = (groups: MetadataGroups): boolean => {
+        const columnsWidth = groups.reduce(
+          (sum, group) => sum + Math.max(...group.map((line) => widths[line])),
+          0
+        )
+        return columnsWidth + gap * (groups.length - 1) <= available
+      }
+      setColumnCount(fits(THREE_COLUMNS) ? 3 : fits(TWO_COLUMNS) ? 2 : 1)
+    }
+
+    const observer = new ResizeObserver(update)
+    observer.observe(grid)
+    measured.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [gridRef, measureRef])
+
+  return columnCount
+}
 
 const PARALLAX_MAX = 8 // px
 const PARALLAX_LERP = 0.08
-const SCROLL_PARALLAX_LERP = 0.06 // desktop scroll parallax smoothing, via RAF
+const SCROLL_PARALLAX_FACTOR = 0.25
+const SCROLL_PARALLAX_LERP = 0.06 // scroll parallax smoothing, via RAF
 
 export default function Hero() {
   const [scope, animate] = useAnimate()
   const photoMoveRef = useRef<HTMLDivElement>(null)
-  const isTouch = typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
-  const parallaxLerp = isTouch ? 0.05 : PARALLAX_LERP
+  const metadataRef = useRef<HTMLDivElement>(null)
+  const metadataMeasureRef = useRef<HTMLDivElement>(null)
+  const metadataColumns = useMetadataColumnCount(metadataRef, metadataMeasureRef)
+
+  // Photo parallax (scroll and magnetic) is desktop only — capability-based,
+  // like every other pointer-dependent behavior. On touch the photo is static.
+  const isFinePointer = useFinePointer()
 
   const { scrollY } = useScroll()
-  const mobileScrollY = useTransform(scrollY, (v) => v * 0.06)
-  const desktopScrollY = useMotionValue(0)
-  const photoScrollY = isTouch ? mobileScrollY : desktopScrollY
+  const photoScrollY = useMotionValue(0)
 
-  // Desktop scroll parallax — lerped via RAF instead of a direct transform for smoother interpolation
+  // Scroll parallax — lerped via RAF instead of a direct transform for smoother interpolation
   useEffect(() => {
-    if (isTouch) return
+    if (!isFinePointer) {
+      photoScrollY.set(0)
+      return
+    }
     let raf = 0
     let current = 0
     const tick = () => {
-      const target = scrollY.get() * 0.25
+      const target = scrollY.get() * SCROLL_PARALLAX_FACTOR
       current += (target - current) * SCROLL_PARALLAX_LERP
-      desktopScrollY.set(current)
+      photoScrollY.set(current)
       raf = requestAnimationFrame(tick)
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isTouch])
+  }, [isFinePointer, scrollY, photoScrollY])
 
   // Entrance sequence — runs once on load
   useEffect(() => {
@@ -64,7 +163,7 @@ export default function Hero() {
   useEffect(() => {
     const hero = scope.current
     const img = photoMoveRef.current
-    if (!hero || !img) return
+    if (!hero || !img || !isFinePointer) return
 
     const target = { x: 0, y: 0 }
     const current = { x: 0, y: 0 }
@@ -92,8 +191,8 @@ export default function Hero() {
 
     const tick = () => {
       if (inside) {
-        current.x += (target.x - current.x) * parallaxLerp
-        current.y += (target.y - current.y) * parallaxLerp
+        current.x += (target.x - current.x) * PARALLAX_LERP
+        current.y += (target.y - current.y) * PARALLAX_LERP
         img.style.transition = 'none'
         img.style.transform = `translate(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px)`
       }
@@ -108,8 +207,10 @@ export default function Hero() {
       hero.removeEventListener('mousemove', onMove)
       hero.removeEventListener('mouseleave', onLeave)
       cancelAnimationFrame(raf)
+      img.style.transition = ''
+      img.style.transform = ''
     }
-  }, [scope])
+  }, [scope, isFinePointer])
 
   return (
     <section ref={scope} className="bg-pure-black overflow-hidden">
@@ -143,20 +244,38 @@ export default function Hero() {
               </motion.div>
             </div>
 
-            {/* Metadata — each column hugs its own content (like Figma), wraps as a whole when it doesn't fit */}
-            <div className="hero-metadata flex flex-wrap gap-stack-lg">
-              {metadata.map((col, i) => (
-                <div key={i} className="flex flex-col gap-6">
-                  {col.map((line) => (
-                    <span
-                      key={line}
-                      className="hero-metadata-item font-sans font-normal text-body2 text-light-gray opacity-0"
-                    >
-                      {line}
-                    </span>
-                  ))}
-                </div>
-              ))}
+            {/* Metadata — three columns of two, two of three when that doesn't fit, stacked when neither does (see useMetadataColumnCount) */}
+            <div
+              ref={metadataRef}
+              className={`hero-metadata relative grid gap-x-stack-lg gap-y-6 ${METADATA_GRID_COLUMNS[metadataColumns]}`}
+            >
+              {metadataLines.map((line, i) => {
+                const placement = metadataPlacement(metadataColumns, i)
+                return (
+                  <span
+                    key={line}
+                    style={placement.style}
+                    className={`hero-metadata-item font-sans font-normal text-body2 text-light-gray opacity-0 ${
+                      placement.startsStackedGroup ? 'mt-[calc(theme(spacing.stack-lg)-theme(spacing.6))]' : ''
+                    }`}
+                  >
+                    {line}
+                  </span>
+                )
+              })}
+
+              {/* Natural width of each line, for useMetadataColumnCount — never visible */}
+              <div
+                ref={metadataMeasureRef}
+                aria-hidden="true"
+                className="invisible pointer-events-none absolute left-0 top-0 flex w-max flex-col items-start"
+              >
+                {metadataLines.map((line) => (
+                  <span key={line} className="whitespace-nowrap font-sans font-normal text-body2">
+                    {line}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
 

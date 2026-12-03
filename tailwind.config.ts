@@ -55,7 +55,7 @@ const config: Config = {
         hover: 'var(--duration-hover)',
       },
       spacing: {
-        'section-x': 'clamp(24px, 6.5vw, 96px)',
+        'section-x': 'var(--section-x)', // home side margin — globals.css
         'section-y': 'clamp(56px, 5.5vw, 80px)',
         'stack-xl': 'clamp(40px, 4.8vw, 72px)',
         'stack-lg': 'clamp(32px, 4vw, 58px)',
@@ -68,6 +68,11 @@ const config: Config = {
     },
   },
   plugins: [],
+  // hover: variants only apply on devices that can hover (mouse/trackpad), so a
+  // tap or a scroll on touch never leaves a hover state stuck on.
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
 }
 
 export default config
