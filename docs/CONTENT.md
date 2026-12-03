@@ -20,12 +20,13 @@ Tagline:
 > *complex* products
 > feel **obvious.**
 
-Metadata grid:
+Metadata grid — two columns of three:
 
-| | | |
-|---|---|---|
-| Based in Argentina | 15+ years designing for humans | Craft-obsessed |
-| Working remotely | From graphic design to product strategy | Curiosity-driven |
+| | |
+|---|---|
+| Based in Argentina | 15+ years designing for humans |
+| Working remotely | From graphic design to product strategy |
+| Craft-obsessed | Curiosity-driven |
 
 Scroll indicator: `Proof ↓`
 

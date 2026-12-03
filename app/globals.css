@@ -14,6 +14,19 @@
   /* Figma: Off-White-hover — off-white at 60% */
   --color-off-white-hover: color-mix(in srgb, var(--color-off-white) 60%, transparent);
 
+  /*
+   * Case study header: 24px + breadcrumb line (body3) + 24px. The header, the
+   * fixed columns below it and the mobile content offset all read this one
+   * value, so the breadcrumb always sits 24px above the title.
+   */
+  --case-study-header-height: calc(2 * 1.5rem + var(--text-body3-leading));
+
+  /*
+   * Page max width = the Figma frame (1512): 1320 of content + 96 margins.
+   * Above it, home sections stop growing and center (max-w-[var(--page-max-width)]).
+   */
+  --page-max-width: 94.5rem; /* 1512 */
+
   /* Every hover transition on the site (Tailwind: duration-hover). */
   --duration-hover: 200ms;
 
@@ -134,4 +147,33 @@ html[data-system-cursor] #custom-cursor {
   opacity: 0.055;
   filter: url(#grain);
   background: var(--color-off-white);
+}
+
+/*
+ * ScrollFade (components/ui/ScrollFade.tsx): fades text out where a scroll
+ * area cuts it, top and/or bottom, toggled by data attributes. It's a mask —
+ * it only sets transparency, so it works on any background. `black` below is
+ * mask opacity, not a color.
+ */
+.scroll-fade {
+  --scroll-fade-size: 2.5rem; /* 40 */
+  --scroll-fade-top: 0px;
+  --scroll-fade-bottom: 0px;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    black var(--scroll-fade-top),
+    black calc(100% - var(--scroll-fade-bottom)),
+    transparent 100%
+  );
+  scrollbar-width: none;
+}
+.scroll-fade::-webkit-scrollbar {
+  display: none;
+}
+.scroll-fade[data-fade-top] {
+  --scroll-fade-top: var(--scroll-fade-size);
+}
+.scroll-fade[data-fade-bottom] {
+  --scroll-fade-bottom: var(--scroll-fade-size);
 }

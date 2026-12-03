@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Theme } from '@/lib/theme'
 
 const TAG_THEME: Record<Theme, string> = {
@@ -22,14 +23,17 @@ export default function Tag({ children, theme }: TagProps) {
 interface TagListProps {
   tags: string[]
   theme: Theme
+  /** Optional first item in the same row (e.g. a "Role:" label); wrapped rows start under it. */
+  leading?: ReactNode
   /** Layout only (alignment, margins) — never color, type or spacing. */
   className?: string
 }
 
 /** Figma: pills-container. 16px between pills, 8px between wrapped rows. */
-export function TagList({ tags, theme, className = '' }: TagListProps) {
+export function TagList({ tags, theme, leading, className = '' }: TagListProps) {
   return (
-    <div className={`flex flex-wrap gap-x-4 gap-y-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className}`}>
+      {leading}
       {tags.map((tag) => (
         <Tag key={tag} theme={theme}>
           {tag}

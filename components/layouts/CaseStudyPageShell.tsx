@@ -15,6 +15,7 @@ import EmbedModal from '@/components/ui/EmbedModal'
 import Icon from '@/components/ui/Icon'
 import ContactLinks from '@/components/ui/ContactLinks'
 import { TagList } from '@/components/ui/Tag'
+import ScrollFade from '@/components/ui/ScrollFade'
 import MobilePopup from '@/components/ui/MobilePopup'
 import { useProtectedCaseStudyGuard } from '@/lib/useProtectedCaseStudyGuard'
 import type { FigmaEmbed } from '@/lib/figmaEmbed'
@@ -90,7 +91,7 @@ export default function CaseStudyPageShell({
         entered ? 'bg-cs-bg' : 'bg-pure-black'
       }`}
     >
-      <header className="fixed top-0 left-0 right-0 z-50 flex items-center bg-cs-bg px-6 py-4 md:h-20 md:py-0">
+      <header className="fixed top-0 left-0 right-0 z-50 flex h-[var(--case-study-header-height)] items-center bg-cs-bg px-6">
         <Link href="/" onClick={handleBackClick} className="flex items-center gap-2 font-sans text-body3 text-pure-black">
           <Icon name="arrow-left" className="h-[1em] w-[1em]" />
           <span className="font-bold">Diego Suarez</span>
@@ -105,34 +106,39 @@ export default function CaseStudyPageShell({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="flex flex-col gap-6 pt-[34px] md:pt-0"
+            className="flex flex-col gap-6"
           >
             <div className="flex flex-col gap-4">
               <h1 className="font-sans font-bold text-h4 text-pure-black">
                 {title}
               </h1>
 
-              <div className="flex flex-col gap-2 font-sans text-body3 text-pure-black">
-                <span>{industry}</span>
-                <span>{year}</span>
-              </div>
+              <p className="font-sans text-body3 text-pure-black">
+                {industry} ({year})
+              </p>
 
-              <div className="flex flex-wrap items-center gap-2 font-sans text-body3 text-pure-black">
-                <span className="font-bold">Role:</span>
-                <TagList tags={roles} theme="light" />
-              </div>
+              <TagList
+                tags={roles}
+                theme="light"
+                leading={<span className="font-sans font-bold text-body3 text-pure-black">Role:</span>}
+              />
             </div>
 
-            <div className="flex flex-col gap-4">
+            {/* min-h-0: when the column is short, this block gives up height
+                first — only the paragraphs scroll (ScrollFade); the heading,
+                Tools and contact always stay in view. */}
+            <div className="flex min-h-0 flex-col gap-4">
               <h2 className="font-sans font-bold text-headline text-pure-black">Overview</h2>
-              <div className="flex flex-col gap-4">
+              <ScrollFade className="flex flex-col gap-4">
                 {overviewParagraphs.map((paragraph, index) => (
                   <p key={index} className="font-sans text-body3 text-pure-black">
                     {paragraph}
                   </p>
                 ))}
-              </div>
-              <p className="font-sans text-body3 text-pure-black">Tools: {tools}</p>
+              </ScrollFade>
+              <p className="font-sans text-body3 text-pure-black">
+                <span className="font-bold">Tools:</span> {tools}
+              </p>
             </div>
 
             <ContactLinks theme="light" />

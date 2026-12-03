@@ -6,10 +6,10 @@ import Image from 'next/image'
 import ComplexWord from '@/components/ui/ComplexWord'
 import Icon from '@/components/ui/Icon'
 
+// Two columns of three: where/how I work, then background.
 const metadata = [
-  ['Based in Argentina', 'Working remotely'],
-  ['15+ years designing for humans', 'From graphic design to product strategy'],
-  ['Craft-obsessed', 'Curiosity-driven'],
+  ['Based in Argentina', 'Working remotely', 'Craft-obsessed'],
+  ['15+ years designing for humans', 'From graphic design to product strategy', 'Curiosity-driven'],
 ]
 
 const PARALLAX_MAX = 8 // px
@@ -113,7 +113,7 @@ export default function Hero() {
 
   return (
     <section ref={scope} className="bg-pure-black overflow-hidden">
-      <div className="flex flex-col gap-stack-xl py-section-y max-w-[1440px] mx-auto">
+      <div className="flex flex-col gap-stack-xl py-section-y max-w-[var(--page-max-width)] mx-auto">
         {/* Two-column layout: text keeps growing, photo stays near its original size — wraps to stacked when there's no room, no breakpoints */}
         <div className="flex flex-wrap items-center gap-stack-md">
           {/* Text column — grows to fill remaining space, like the original flex-1 */}
@@ -164,7 +164,6 @@ export default function Hero() {
           <motion.div
             className="portrait-wrap min-w-0 flex-[0_1_min(100%,523px)]"
             initial={{ opacity: 0, y: 10 }}
-            style={{ marginRight: 'calc(-1 * max(0px, (100vw - 1440px) / 2))' }}
           >
             <div className="relative w-full aspect-[523/549]">
               {/* Ambient light — static, behind the photo, bleeds beyond its edges.
