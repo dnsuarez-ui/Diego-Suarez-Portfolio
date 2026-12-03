@@ -39,8 +39,17 @@ body {
   outline-offset: 2px;
 }
 
-*, *::before, *::after, a, button, input, [role="button"] {
+/* Pseudo-elements can't go inside :is(), so each selector is spelled out. */
+html:not([data-system-cursor]),
+html:not([data-system-cursor]) *,
+html:not([data-system-cursor]) *::before,
+html:not([data-system-cursor]) *::after {
   cursor: none !important;
+}
+
+/* Set by useSystemCursor (lib/useSystemCursor.ts) — native cursor takes over. */
+html[data-system-cursor] #custom-cursor {
+  display: none;
 }
 
 .material-symbols-sharp {

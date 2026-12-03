@@ -1,25 +1,35 @@
 'use client'
 
 import Image from 'next/image'
-import type { LightboxComment, LightboxImage } from '@/components/ui/Lightbox'
+import type { FigmaEmbed } from '@/lib/figmaEmbed'
+import { useFinePointer } from '@/lib/useFinePointer'
 
 interface CaseImageProps {
   src: string
   alt: string
   width: number
   height: number
-  comment?: LightboxComment
-  onOpen: (image: LightboxImage) => void
+  /** FigJam view this image opens in the EmbedModal (desktop only). */
+  embedUrl?: string
+  onOpenEmbed?: (embed: FigmaEmbed) => void
 }
 
-export default function CaseImage({ src, alt, width, height, comment, onOpen }: CaseImageProps) {
-  return (
-    <button
-      type="button"
-      onClick={() => onOpen({ src, alt, width, height, comment })}
-      className="block w-full p-0 text-left"
-    >
-      <Image src={src} alt={alt} width={width} height={height} className="h-auto w-full" />
-    </button>
-  )
+export default function CaseImage({ src, alt, width, height, embedUrl, onOpenEmbed }: CaseImageProps) {
+  const isFinePointer = useFinePointer()
+  const image = <Image src={src} alt={alt} width={width} height={height} className="h-auto w-full" />
+
+  if (embedUrl && onOpenEmbed && isFinePointer) {
+    return (
+      <button
+        type="button"
+        onClick={() => onOpenEmbed({ url: embedUrl, title: alt })}
+        data-cursor="explore"
+        className="block w-full p-0 text-left transition-opacity duration-150 ease-[ease] hover:opacity-90"
+      >
+        {image}
+      </button>
+    )
+  }
+
+  return <div data-cursor="photo">{image}</div>
 }
