@@ -125,7 +125,7 @@ All work shown is real project work. No portfolio recreations.
 
 **Card thumbnail:** `/public/images/case-study/serveo/serveo-thumb.webp`
 
-> Every comment opens with a lead that ends in a colon. Lead and body are both Body-3 Regular — no bold inside comments. The comment header ("**Diego Suarez** / Digital Product Design") is part of the `Comment` component, not page copy.
+> Every comment opens with a lead that ends in a colon. Lead and body are both Body-3 Regular — no bold inside comments. One exception: Case Study 04's comment ends in a bold call to action. The comment header ("**Diego Suarez** / Digital Product Design") is part of the `Comment` component, not page copy.
 
 ---
 
@@ -201,6 +201,49 @@ I shipped many improvements throughout the project. These are three of the most 
 | 5 | Promotions that sell. Before → After | `rental-modernization-2-deals` | A better Deals experience: Despite high traffic, the page had low conversion and lacked visual hierarchy. I standardized promotion formats and built reusable templates for Marketing, making deals easier to scan and more focused on driving action. |
 
 **Card thumbnail:** `/public/images/case-study/rental-modernization-2/rental-modernization-2-thumb.webp`
+
+---
+
+## Case Study 04 — One platform, every brand
+
+**Status:** Protected. Guarded on mount.
+**Route:** `/case-study/every-brand`
+
+| | |
+|---|---|
+| Title | One platform, every brand |
+| Meta | Fintech · Wealth Program · B2B2C · 2023 |
+| Roles | UX/UI DESIGN · DESIGN SYSTEM · WHITE LABEL |
+| Tools | Figma · Miro |
+
+**Overview**
+
+I joined the product team to turn a **proof of concept into a product ready to sell**. The existing experience was functional but complex and hard to understand, making it difficult to communicate the product and build trust with potential clients.
+
+I redesigned the experience around a **clearer structure, stronger hierarchy, and a more trustworthy UI**, while introducing a white label design system that could adapt to different brands with minimal changes. I brought developers into the process to explore the best way to build a flexible brand layer for colors, type, and logos, keeping the core product stable and new brand versions easy to implement.
+
+All work shown is real project work. No portfolio recreations.
+
+*Bold spans use `Bold` (Body-3-Semibold): proof of concept into a product ready to sell · clearer structure, stronger hierarchy, and a more trustworthy UI*
+
+**Right column** (in order)
+
+1. `every-brand-header` — no comment
+2. Comment (on its own, between the cover and the switcher): Branding & Development: Worked with developers to build a flexible brand layer. Each brand can be applied using just a few CSS variables. **Switch brands below to see it.** *(the closing sentence is bold — the one exception to regular-only comments)*
+3. Brand switcher — tabs: Wireframes · Walmart · Starbucks · Spotify · Compass (Wireframes selected on load). Each tab shows its CSS variables and four screens: login, email, dashboard, documents (`every-brand-[wireframe|walmart|starbucks|spotify|compass]-[login|email|dashboard|docs]`).
+
+**CSS variables per tab**
+
+| Variable | Wireframes | Walmart | Starbucks | Spotify | Compass |
+|---|---|---|---|---|---|
+| `--bg-brand` | #1E1E1E | #041F41 | #1E3932 | #191414 | #001654 |
+| `--text-brand-primary` | #A0A0A0 | #0071CE | #00754A | #1DB954 | #0071CE |
+| `--text-brand-secondary` | #FFFFFF | #FFFFFF | #FFFFFF | #FFFFFF | #FFFFFF |
+| `--cta-brand-bg` | #555555 | #0071CE | #00754A | #1DB954 | #0071CE |
+
+Static Colors, the same in every tab: `--bg-light` #FAFAFA · `--text-light-primary` #383838 · `--text-light-secondary` #4A4A4A
+
+**Card thumbnail:** `/public/images/case-study/every-brand/every-brand-thumb.webp`
 
 ---
 

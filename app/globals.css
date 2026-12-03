@@ -80,6 +80,10 @@
   --text-caption-size: 0.6875rem;     /* 11 */
   --text-caption-leading: 0.875rem;   /* 14 */
   --text-caption-tracking: 0.16em;
+  /* Code — JetBrains Mono (font-mono), used by CssVariablesCode. */
+  --text-code-size: 0.6875rem;        /* 11 */
+  --text-code-leading: 1.125rem;      /* 18 */
+  --text-code-tracking: 0em;
 }
 
 @media screen(md) {
@@ -147,6 +151,14 @@ html[data-system-cursor] #custom-cursor {
   opacity: 0.055;
   filter: url(#grain);
   background: var(--color-off-white);
+}
+
+/* Horizontal strips that scroll on their own (Tabs on mobile): no visible bar. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
 
 /*
