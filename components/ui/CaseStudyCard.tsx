@@ -16,7 +16,7 @@ interface CaseStudyCardProps {
   tags: string[]
   /** Defaults to true — set false to visually hide the row number without changing card layout (e.g. in "More work."). */
   showNumber?: boolean
-  /** Defaults to true — set false to visually hide the role tag pills without changing card layout (e.g. in "More work."). */
+  /** Defaults to true — set false to remove the role tag pills entirely, so the card collapses to its thumbnail and title (e.g. in "More work."). */
   showTags?: boolean
   /**
    * Overrides the default home → case study navigation (which records
@@ -70,12 +70,11 @@ export default function CaseStudyCard({
           <span className="font-sans font-normal text-body2 text-light-gray">{subtitle}</span>
         </div>
 
-        <div
-          aria-hidden={!showTags}
-          className={`flex flex-wrap items-center justify-end gap-3 ml-auto max-md:justify-start max-md:ml-0 ${showTags ? '' : 'invisible'}`}
-        >
-          {tags.map(tag => <Tag key={tag}>{tag}</Tag>)}
-        </div>
+        {showTags && (
+          <div className="flex flex-wrap items-center justify-end gap-3 ml-auto max-md:justify-start max-md:ml-0">
+            {tags.map(tag => <Tag key={tag}>{tag}</Tag>)}
+          </div>
+        )}
       </div>
 
       <span className="flex items-center justify-center w-8 h-8 shrink-0 font-sans text-headline text-off-white group-hover:text-accent-orange transition-colors duration-200 max-md:hidden">

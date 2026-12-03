@@ -38,6 +38,7 @@ export default function MoreWork({ currentSlug }: MoreWorkProps) {
               thumbnail={cs.thumbnail}
               href={`/case-study/${cs.slug}`}
               tags={cs.roles}
+              showTags={false}
               onNavigate={navigateToCaseStudy}
             />
           ))}
