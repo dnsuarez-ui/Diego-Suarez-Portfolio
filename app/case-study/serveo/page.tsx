@@ -3,11 +3,11 @@
 import type { ReactNode } from 'react'
 import CaseStudyPageShell from '@/components/layouts/CaseStudyPageShell'
 import CaseImage from '@/components/ui/CaseImage'
-import Comment from '@/components/ui/Comment'
+import Comment, { type CommentContent } from '@/components/ui/Comment'
 import FadeUp from '@/components/ui/FadeUp'
 import MoreWork from '@/components/sections/MoreWork'
-import type { LightboxComment } from '@/components/ui/Lightbox'
 import { getCaseStudy } from '@/lib/caseStudies'
+import { figjamEmbedUrl } from '@/lib/figmaEmbed'
 
 const { title, industry, year, roles, isProtected } = getCaseStudy('serveo')
 
@@ -18,25 +18,31 @@ const overviewParagraphs: ReactNode[] = [
   'All work shown is real project work. No portfolio recreations.',
 ]
 
-const brandingComment: LightboxComment = {
+const brandingComment: CommentContent = {
   lead: 'Branding:',
   text: 'Built a flexible identity designed to grow with the product. The brand was created alongside the platform so design and development could evolve together.',
 }
 
-const strategyComment: LightboxComment = {
+const strategyComment: CommentContent = {
   lead: 'Strategy & MVP:',
   text: 'Mapped the product vision, explored the business model, and prioritized the smallest set of features needed to validate the idea.',
 }
 
-const wireframesComment: LightboxComment = {
+const wireframesComment: CommentContent = {
   lead: 'Wireframes & Validation:',
   text: 'Quick wireframes helped validate flows, align stakeholders, and answer the biggest questions before moving into UI.',
 }
 
-const finalDesignComment: LightboxComment = {
+const finalDesignComment: CommentContent = {
   lead: 'Final Design:',
   text: "Built with Tailwind and shadcn/ui in mind to ship the MVP fast. The design system kept development efficient without losing the product's identity.",
 }
+
+const FIGJAM_BOARD = 'JCouuRvGBbTXowMarZbOcE/Diego-Suarez---Portfolio---CS-Public-'
+
+const brandGuidelinesEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '1-1985')
+const roadmapEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '1-48')
+const flowAndWireframesEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '1-400')
 
 export default function ServeoCaseStudyPage() {
   return (
@@ -49,7 +55,7 @@ export default function ServeoCaseStudyPage() {
       overviewParagraphs={overviewParagraphs}
       isProtected={isProtected}
     >
-      {(openLightbox) => (
+      {(openEmbed) => (
         <div className="flex flex-col gap-8 pt-[34px] md:pt-0">
           <FadeUp delay={0.1}>
             <CaseImage
@@ -57,7 +63,6 @@ export default function ServeoCaseStudyPage() {
               alt="Serveo logo on a brand gradient background"
               width={1930}
               height={921}
-              onOpen={openLightbox}
             />
           </FadeUp>
 
@@ -71,8 +76,8 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo brand guidelines covering logo usage, color palette, and typography"
                 width={1930}
                 height={922}
-                comment={brandingComment}
-                onOpen={openLightbox}
+                embedUrl={brandGuidelinesEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>
@@ -87,8 +92,8 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo feature prioritization roadmap, SWOT analysis, and business model canvas"
                 width={1930}
                 height={511}
-                comment={strategyComment}
-                onOpen={openLightbox}
+                embedUrl={roadmapEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>
@@ -103,8 +108,8 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo flow diagrams showing the first draft, MVP, and user journey flows"
                 width={1930}
                 height={437}
-                comment={wireframesComment}
-                onOpen={openLightbox}
+                embedUrl={flowAndWireframesEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
             <FadeUp delay={0.16}>
@@ -113,8 +118,8 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo wireframes"
                 width={1930}
                 height={605}
-                comment={wireframesComment}
-                onOpen={openLightbox}
+                embedUrl={flowAndWireframesEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>
@@ -129,8 +134,6 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo product login screen"
                 width={1930}
                 height={1206}
-                comment={finalDesignComment}
-                onOpen={openLightbox}
               />
             </FadeUp>
             <FadeUp delay={0.16}>
@@ -139,8 +142,6 @@ export default function ServeoCaseStudyPage() {
                 alt="Serveo dashboard showing published and draft menus"
                 width={1930}
                 height={1206}
-                comment={finalDesignComment}
-                onOpen={openLightbox}
               />
             </FadeUp>
             <FadeUp delay={0.24}>
@@ -149,8 +150,6 @@ export default function ServeoCaseStudyPage() {
                 alt="Mobile preview of a Serveo menu"
                 width={1930}
                 height={1206}
-                comment={finalDesignComment}
-                onOpen={openLightbox}
               />
             </FadeUp>
           </div>
@@ -161,7 +160,6 @@ export default function ServeoCaseStudyPage() {
               alt="Serveo logo on a dark gradient background"
               width={1930}
               height={921}
-              onOpen={openLightbox}
             />
           </FadeUp>
 

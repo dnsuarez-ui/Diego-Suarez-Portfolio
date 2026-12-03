@@ -11,9 +11,10 @@ import {
   ENTER_TRANSITION,
   CASE_STUDY_EXIT_TRANSITION,
 } from '@/components/providers/PageTransition'
-import Lightbox, { type LightboxImage } from '@/components/ui/Lightbox'
+import EmbedModal from '@/components/ui/EmbedModal'
 import Icon from '@/components/ui/Icon'
 import { useProtectedCaseStudyGuard } from '@/lib/useProtectedCaseStudyGuard'
+import type { FigmaEmbed } from '@/lib/figmaEmbed'
 
 const CONTACT_EMAIL = 'dnsuarez@gmail.com'
 
@@ -26,7 +27,7 @@ export interface CaseStudyPageShellProps {
   tools: string
   /** Whether this case study requires a valid protectedWorkAccess grant to view. */
   isProtected: boolean
-  children: (openLightbox: (image: LightboxImage) => void) => ReactNode
+  children: (openEmbed: (embed: FigmaEmbed) => void) => ReactNode
 }
 
 export default function CaseStudyPageShell({
@@ -41,7 +42,7 @@ export default function CaseStudyPageShell({
 }: CaseStudyPageShellProps) {
   const [copied, setCopied] = useState(false)
   const [entered, setEntered] = useState(false)
-  const [lightboxImage, setLightboxImage] = useState<LightboxImage | null>(null)
+  const [embed, setEmbed] = useState<FigmaEmbed | null>(null)
   const isExiting = useExitFade()
   const { navigate, exitVariant } = usePageTransition()
   const allowed = useProtectedCaseStudyGuard(isProtected)
@@ -201,10 +202,10 @@ export default function CaseStudyPageShell({
           </motion.div>
         }
       >
-        {children(setLightboxImage)}
+        {children(setEmbed)}
       </CaseStudyLayout>
 
-      <Lightbox image={lightboxImage} onClose={() => setLightboxImage(null)} />
+      <EmbedModal embed={embed} onClose={() => setEmbed(null)} />
     </motion.div>
   )
 }

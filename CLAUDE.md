@@ -52,10 +52,10 @@ These exist because each one was a real bug that cost real time. Do not undo the
 - `handleCopyEmail`, `handleBackClick`
 - Header / breadcrumb
 - Full sidebar: title, meta, roles, overview, tools, contact row
-- Lightbox state and `<Lightbox/>`
+- `EmbedModal` state and `<EmbedModal/>` (see 3.3)
 - Scroll-to-top on mount (see 3.2)
 
-Right-column content arrives as a render-prop: `children: (openLightbox) => ReactNode`.
+Right-column content arrives as a render-prop: `children: (openEmbed) => ReactNode`.
 
 **Case study pages are DATA-ONLY** — a `roles` array, an `overviewParagraphs` array, and image-section JSX. They must contain zero transition constants, zero helper/icon definitions, zero state wiring, zero sidebar markup.
 
@@ -84,17 +84,18 @@ Transition constants `EXIT_TRANSITION` / `ENTER_TRANSITION` / `EXIT_DURATION_MS`
 
 **Always verify scroll behavior at both a desktop width and a narrow/mobile width.** Above the `md` breakpoint the scroll container is `main` (`overflow-y-scroll`), so a broken `window.scrollTo` is invisible; below it the window scrolls and the bug appears.
 
-### 3.3 Shared `Lightbox`
+### 3.3 Shared `EmbedModal` — FigJam pop-up
 
-`components/ui/Lightbox.tsx` — one component, all case studies, no variants.
+`components/ui/EmbedModal.tsx` — one component, all case studies, no variants. It replaced the old zoom/pan `Lightbox`, which never worked as intended and has been deleted — do not bring it back.
 
-- Opens **fit-to-width** with the **top of the image anchored to the top of the container**. Never vertically centered — tall images extend below the fold and are reached by panning. Nothing is ever cropped out of reach.
-- Zoom: min = fit-to-width (100%), max = 3× (300%). Mouse wheel and bottom slider stay in sync. **No double-click behavior.**
-- Pan: drag, clamped so the image can't leave view.
-- Cursor: reuse the existing custom cursor — orange clickable circle over the image, same circle scaled to ~8px while dragging. **Never** native `grab`/`grabbing`.
-- The Figma-style comment stays **fixed at the top** — never moves, scales or scrolls with the image.
+- An image either **opens a FigJam embed** or **has no action**. Only images given an `embedUrl` (plus `onOpenEmbed`) on `CaseImage` are clickable; every other image is a plain image with the non-clickable cursor state (`data-cursor="photo"`).
+- Hover on an image that opens the pop-up: opacity to 90%, 150ms (in sync with the "Explore" cursor). Images with no action have no hover.
+- **Desktop only.** Clickability is gated by `useFinePointer()` (`lib/useFinePointer.ts`, `(hover: hover) and (pointer: fine)`) — capability-based, never width-based. On touch devices images have no interaction.
+- Pop-up: `85vw × 85vh` panel on `cs-bg`, padding 4px top / 12px right, bottom and left, X button top-right (40×40 hit area, 24×24 icon), iframe fills the rest. Overlay is `pure-black` at 80%. Enter/exit: overlay and panel fade, panel scales 0.96→1 (0.25s easeOut in, 0.2s easeIn out). No comment inside the pop-up.
 - Closes via Esc, backdrop click, and X button — all three.
-- The comment shown in the lightbox is **data passed through `CaseImage`'s optional `comment` prop** (`{ lead?, text }`, typed as `LightboxComment` in `Lightbox.tsx`), sourced from the same page-local constant used to render the visible on-page `<Comment>`. Never re-type the comment text a second time keyed by image path — that was a real bug (case studies silently missing their lightbox comment because a separate lookup table went stale).
+- **Cursor:** the iframe is cross-origin and never forwards mouse events, so while the pop-up is open the native system cursor replaces the custom cursor across the whole overlay. This goes through `useSystemCursor()` (`lib/useSystemCursor.ts`), which sets `data-system-cursor` on `<html>`; `globals.css` keys off that attribute. Never toggle the cursor any other way.
+- **Loading:** a 2px indeterminate bar (`border-light` track, `accent-orange` segment) sits at the top of the iframe area until the iframe's `load` event, then fades out. Real progress is unobservable cross-origin — never fake a percentage.
+- **URLs are data**, page-local, built with `figjamEmbedUrl(boardPath, nodeId)` from `lib/figmaEmbed.ts` — never hand-typed full embed URLs. Share links (`www.figma.com/board/...`) can't be embedded; only the `embed.figma.com` form works. The FigJam file must be shared "Anyone with the link can view".
 
 ### 3.4 Password protection
 
@@ -154,18 +155,20 @@ Base-8 scale: 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64 / 72 / 80 — expressed 
 
 - Icons: SVG in `/public/icons/`, using `currentColor`.
 - Material Symbols Sharp for lock states only: `lock` / `lock_open_right`.
-- Images: WebP in `/public/images/`. Case study assets in `/public/images/case-study/[project-name]/`, with `-hd` variants for the lightbox.
+- Images: WebP in `/public/images/`. Case study assets in `/public/images/case-study/[project-name]/`. Each image's `width`/`height` in the page must match the file's real pixel size, or the layout jumps when it loads.
 
 ### Custom cursor — one system, whole site
 
-System cursor hidden. `requestAnimationFrame` lerp, factor **0.18**.
+System cursor hidden. The dot tracks the mouse 1:1 — its position is set directly on every `mousemove`, with no lerp or smoothing.
 
 - Default: 8px circle, outline, transparent fill
 - Hover clickable: 12px, filled `accent-orange`
 - Hover non-clickable: 12px, outline, transparent fill
-- Lightbox drag: clickable circle scaled to ~8px
+- Hover an image that opens the `EmbedModal` (`data-cursor="explore"`, set by `CaseImage`): the dot is replaced by an "Explore" box — `body3` regular, `pure-black` text on `accent-orange`, 12px top/bottom and 16px left/right padding, square corners, centered on the pointer. It grows from the dot (scale 0→1, 150ms); on click it shrinks to 90% for 80ms.
 
 On case study pages the outline color adapts to the light background.
+
+The one exception: while `EmbedModal` is open, the native system cursor takes over via `useSystemCursor()` (see 3.3).
 
 ---
 
@@ -198,7 +201,7 @@ It owns **only** the lock/unlock UI. Protected case study cards are **not** nest
 The "Lock Access" button is **primary** (`accent-orange` fill, same as Unlock) — it's the only action available in that state.
 
 ### Case study (`app/case-study/[name]/page.tsx`)
-12-column grid. Sticky left column (4/12): title, meta, roles, overview, tools, contact anchored at the bottom. Scrollable right column (8/12): images with Figma-style comments, opened in the shared lightbox.
+12-column grid. Sticky left column (4/12): title, meta, roles, overview, tools, contact anchored at the bottom. Scrollable right column (8/12): images with Figma-style comments; selected images open a FigJam embed in the shared `EmbedModal`.
 
 Current case studies:
 - **Serveo** — public

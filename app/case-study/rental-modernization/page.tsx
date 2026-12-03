@@ -3,12 +3,12 @@
 import type { ReactNode } from 'react'
 import CaseStudyPageShell from '@/components/layouts/CaseStudyPageShell'
 import CaseImage from '@/components/ui/CaseImage'
-import Comment from '@/components/ui/Comment'
+import Comment, { type CommentContent } from '@/components/ui/Comment'
 import Bold from '@/components/ui/Bold'
 import FadeUp from '@/components/ui/FadeUp'
 import MoreWork from '@/components/sections/MoreWork'
-import type { LightboxComment } from '@/components/ui/Lightbox'
 import { getCaseStudy } from '@/lib/caseStudies'
+import { figjamEmbedUrl } from '@/lib/figmaEmbed'
 
 const { title, industry, year, roles, isProtected } = getCaseStudy('rental-modernization')
 
@@ -35,20 +35,26 @@ const overviewParagraphs: ReactNode[] = [
   'All work shown is real project work. No portfolio recreations.',
 ]
 
-const researchComment: LightboxComment = {
+const researchComment: CommentContent = {
   lead: 'Research & Pain Points:',
   text: 'Identified the most frequent customer questions and mapped them as pain points. Those insights became the foundation for a clearer information architecture across every touchpoint.',
 }
 
-const wireframesComment: LightboxComment = {
+const wireframesComment: CommentContent = {
   lead: 'Wireframes & Reservation Hub:',
   text: 'Mapped the end-to-end experience through wireframes, bringing emails, SMS, and web into a single Reservation Hub. The new structure also created space for upgrades while organizing reservation, payment, and driver information into clear, collapsible sections.',
 }
 
-const aiAssistantComment: LightboxComment = {
+const aiAssistantComment: CommentContent = {
   lead: 'AI Assistant:',
   text: 'Replaced the traditional help center with an AI-powered assistant capable of answering questions in natural language, reducing friction before customers needed to contact support.',
 }
+
+const FIGJAM_BOARD = '3hhCjLMyG9YVFcYW7CPKjA/Diego-Suarez---Portfolio---CS-Private-'
+
+const analysisEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '8-5925')
+const wireframesEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '1-10229')
+const chatBotEmbedUrl = figjamEmbedUrl(FIGJAM_BOARD, '1-10919')
 
 export default function RentalModernizationCaseStudyPage() {
   return (
@@ -61,7 +67,7 @@ export default function RentalModernizationCaseStudyPage() {
       overviewParagraphs={overviewParagraphs}
       isProtected={isProtected}
     >
-      {(openLightbox) => (
+      {(openEmbed) => (
         <div className="flex flex-col gap-8 pt-[34px] md:pt-0">
           <FadeUp delay={0.1}>
             <CaseImage
@@ -69,7 +75,6 @@ export default function RentalModernizationCaseStudyPage() {
               alt="Rental modernization case study cover"
               width={1930}
               height={1448}
-              onOpen={openLightbox}
             />
           </FadeUp>
 
@@ -83,8 +88,8 @@ export default function RentalModernizationCaseStudyPage() {
                 alt="Research analysis mapping customer questions to pain points"
                 width={1930}
                 height={1296}
-                comment={researchComment}
-                onOpen={openLightbox}
+                embedUrl={analysisEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>
@@ -98,9 +103,9 @@ export default function RentalModernizationCaseStudyPage() {
                 src="/images/case-study/rental-modernization/rental-modernization-wireframes.webp"
                 alt="Wireframes of the unified Reservation Hub combining emails, SMS, and web"
                 width={1930}
-                height={4325}
-                comment={wireframesComment}
-                onOpen={openLightbox}
+                height={4404}
+                embedUrl={wireframesEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>
@@ -114,9 +119,9 @@ export default function RentalModernizationCaseStudyPage() {
                 src="/images/case-study/rental-modernization/rental-modernization-chat-bot.webp"
                 alt="AI-powered chat assistant answering customer questions"
                 width={1930}
-                height={1387}
-                comment={aiAssistantComment}
-                onOpen={openLightbox}
+                height={1456}
+                embedUrl={chatBotEmbedUrl}
+                onOpenEmbed={openEmbed}
               />
             </FadeUp>
           </div>

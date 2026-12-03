@@ -1,6 +1,12 @@
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 
+/** Page-local data for one Figma-style comment, rendered with <Comment lead={…}>{text}</Comment>. */
+export interface CommentContent {
+  lead?: string
+  text: string
+}
+
 interface CommentProps {
   lead?: string
   children: ReactNode
