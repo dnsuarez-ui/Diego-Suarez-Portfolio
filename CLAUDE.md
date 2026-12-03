@@ -140,7 +140,7 @@ Always reference tokens by name.
 
 Case study pages invert the palette: `cs-bg` background with black primary text.
 
-**Rules:** no gradients except the hero ambient light. No shadows, except the `shadow-comment` token on `Comment` and `MobilePopup` (both per Figma). No border-radius on structural elements — zero, everywhere.
+**Rules:** no gradients except the hero ambient light and the `ScrollFade` edge mask (transparency only, no color). No shadows, except the `shadow-comment` token on `Comment` and `MobilePopup` (both per Figma). No border-radius on structural elements — zero, everywhere.
 
 ### Typography — Instrument Sans only
 
@@ -237,7 +237,7 @@ It owns **only** the lock/unlock UI. Protected case study cards are **not** nest
 The "Lock Access" button is **primary** (`accent-orange` fill, same as Unlock) — it's the only action available in that state.
 
 ### Case study (`app/case-study/[name]/page.tsx`)
-12-column grid. Sticky left column (4/12): title, meta, roles, overview, tools, contact anchored at the bottom. Scrollable right column (8/12): images with Figma-style comments; selected images open a FigJam embed in the shared `EmbedModal`.
+12-column grid. Fixed left column (4/12): breadcrumb 24px above the title, then title, one line of industry with the year in parentheses (`Travel · Car Rental · B2C (2025)`), a `Role:` label followed by the pills in the same wrapping row, overview, tools, contact anchored at the bottom. **The left column never scrolls as a whole.** When the screen is too short, only the Overview paragraphs scroll, inside `ScrollFade`: the cut fades out (40px mask, bottom while there's more below, top once scrolled), scrollbar hidden; title, meta, roles, the "Overview" heading, Tools and contact always stay in view. Never fix a short screen with smaller type or tighter spacing. Worst supported screen: a 1366×768 laptop — about 1366×650 of real page height once browser and OS chrome are subtracted. `npm run check:fit` (site running) measures every case study in `lib/caseStudies.ts` there: it fails if even the non-scrolling part doesn't fit, and reports how much Overview stays visible; run it whenever case study copy changes. The header height lives once in `--case-study-header-height` (`globals.css`). Scrollable right column (8/12): images with Figma-style comments; selected images open a FigJam embed in the shared `EmbedModal`.
 
 Current case studies:
 - **Serveo** — public

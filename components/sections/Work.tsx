@@ -23,7 +23,7 @@ export default function Work() {
 
   return (
     <section id="work">
-      <div className="max-w-[1440px] mx-auto px-section-x py-section-y">
+      <div className="max-w-[var(--page-max-width)] mx-auto px-section-x py-section-y">
         <FadeUp>
           <SectionLabel className="mb-12">Craft-obsessed / Curiosity-driven</SectionLabel>
         </FadeUp>

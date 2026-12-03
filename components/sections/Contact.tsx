@@ -13,7 +13,7 @@ const footerLockup = (
 export default function Contact() {
   return (
     <section id="contact">
-      <div className="max-w-[1440px] mx-auto px-section-x py-section-y">
+      <div className="max-w-[var(--page-max-width)] mx-auto px-section-x py-section-y">
         <FadeUp>
           <SectionLabel className="mb-12" trailing={footerLockup}>
             Based in Argentina / Working remotely

@@ -56,7 +56,7 @@ export default function CaseStudyCard({
         {number}
       </span>
 
-      <div className="flex flex-wrap items-center gap-8 flex-1 min-w-0">
+      <div className="flex flex-wrap items-center gap-8 flex-1 min-w-0 max-md:self-stretch">
         <div className="relative aspect-video flex-[0_1_min(100%,203px)] max-md:flex-[1_1_100%] overflow-hidden">
           <Image
             src={thumbnail}
