@@ -41,7 +41,7 @@ const bodyParagraphs = [
 const logos = [
   { src: '/images/figma/logo-coca-cola.svg', alt: 'Coca-Cola', w: 78, h: 24 },
   { src: '/images/figma/logo-2.svg', alt: 'Red Bull', w: 100, h: 16 },
-  { src: '/images/figma/logo-3.svg', alt: 'Client logo', w: 41, h: 22 },
+  { src: '/images/figma/logo-3.svg', alt: 'Ref Group', w: 41, h: 22 },
 ]
 
 export default function About() {

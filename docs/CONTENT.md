@@ -10,9 +10,8 @@ Copy is final unless Diego says otherwise. Claude corrects grammar only — neve
 
 ## Home
 
-### Nav
-Left: **Diego Suarez** / Digital Product Design
-Right: Work · About · Contact →
+### Top bar
+**Diego Suarez** / Digital Product Design — wordmark only. No navigation links, by decision.
 
 ### Hero
 
@@ -42,7 +41,7 @@ Subtitle: Products used by real people. Crafted through systems thinking, collab
 Label: `PROTECTED WORK` (lock icon)
 Title: Some projects deserve a different conversation.
 Body: Recent projects are available to potential clients and hiring teams. Access details are included in my resume, or simply get in touch.
-Actions: password input + `Unlock` · `Need access? Contact me`
+Actions: password input + `Unlock` · `Need access? Contact me.`
 
 **Unlocked state**
 Label: `ACCESS GRANTED` (lock_open_right icon)
@@ -50,8 +49,10 @@ Title: You're in. Browse the work.
 Body: Additional projects below. Same standard, different stories.
 Action: `Lock Access`
 
-**Lockout message** (after 3 failed attempts)
-Too many attempts. Try again in 2 hours.
+**Error messages** (below the input, `error` token)
+- Wrong password: Incorrect password.
+- Lockout (after 3 failed attempts): Too many attempts. Try again in 2 hours.
+- Network or server failure: Something went wrong. Please try again.
 
 ### About section
 
@@ -76,7 +77,7 @@ Body copy:
 >
 > Great products aren't just functional, they feel obvious.
 
-Logos: *Also worked with:* Coca-Cola · Red Bull · PEF
+Logos: *Also worked with:* Coca-Cola · Red Bull · Ref Group
 
 ### Contact
 
@@ -95,8 +96,8 @@ No mailto, no form.
 
 | | |
 |---|---|
-| Title | Serveo |
-| Meta | Hospitality Technology · Food & Beverage · SaaS · 2025 |
+| Title | From idea to AI-powered MVP |
+| Meta | Hospitality · SaaS · 2025 |
 | Roles | PRODUCT STRATEGY · BRANDING · UX/UI DESIGN · DESIGN SYSTEM |
 | Tools | Figma · FigJam · Claude · Claude Code |
 
@@ -112,13 +113,18 @@ All work shown is real project work. No portfolio recreations.
 
 **Image sections** (right column, in order)
 
-1. Hero image — brand gradient, no comment
-2. **Branding:** Built a flexible identity designed to grow with the product. The brand was created alongside the platform so design and development could evolve together.
-3. **Strategy & MVP:** Mapped the product vision, explored the business model, and prioritized the smallest set of features needed to validate the idea.
-4. **Wireframes & Validation:** …
-5. **Final Design:** …
+| # | Asset | Comment |
+|---|---|---|
+| 1 | `serveo-header` | — none — |
+| 2 | `serveo-brand-guidelines` | Branding: Built a flexible identity designed to grow with the product. The brand was created alongside the platform so design and development could evolve together. |
+| 3 | `serveo-roadmap` | Strategy & MVP: Mapped the product vision, explored the business model, and prioritized the smallest set of features needed to validate the idea. |
+| 4 | `serveo-flow` + `serveo-wireframes` | Wireframes & Validation: Quick wireframes helped validate flows, align stakeholders, and answer the biggest questions before moving into UI. |
+| 5 | `serveo-login` + `serveo-dashboard` + `serveo-preview` | Final Design: Built with Tailwind and shadcn/ui in mind to ship the MVP fast. The design system kept development efficient without losing the product's identity. |
+| 6 | `serveo-footer` | — none — |
 
-> Comment leads all end in a colon. Bold lead uses `Bold`, body is Body-3.
+**Card thumbnail:** `/public/images/case-study/serveo/serveo-thumb.webp`
+
+> Every comment opens with a lead that ends in a colon. Lead and body are both Body-3 Regular — no bold inside comments. The comment header ("**Diego Suarez** / Digital Product Design") is part of the `Comment` component, not page copy.
 
 ---
 
@@ -132,7 +138,7 @@ All work shown is real project work. No portfolio recreations.
 |---|---|
 | Title | A money-leaking problem |
 | Meta | Travel · Car Rental · B2C · 2025 |
-| Roles | UX/UI DESIGN · INFORMATION ARCHITECTURE · COMMUNICATION STRATEGY |
+| Roles | UX DESIGN · INFORMATION ARCHITECTURE |
 | Tools | Figma · Miro |
 
 **Overview**
@@ -152,13 +158,54 @@ All work shown is real project work. No portfolio recreations.
 | # | Asset | Comment |
 |---|---|---|
 | 1 | `rental-modernization-cover` | — none — |
-| 2 | `rental-modernization-analysis` | **Research & Pain Points:** Identified the most frequent customer questions and mapped them as pain points. Those insights became the foundation for a clearer information architecture across every touchpoint. |
-| 3 | `rental-modernization-wireframes` | **Wireframes & Reservation Hub:** Mapped the end-to-end experience through wireframes, bringing emails, SMS, and web into a single Reservation Hub. The new structure also created space for upgrades while organizing reservation, payment, and driver information into clear, collapsible sections. |
-| 4 | `rental-modernization-chat-bot` | **AI Assistant:** Replaced the traditional help center with an AI-powered assistant capable of answering questions in natural language, reducing friction before customers needed to contact support. |
+| 2 | `rental-modernization-analysis` | Research & Pain Points: Identified the most frequent customer questions and mapped them as pain points. Those insights became the foundation for a clearer information architecture across every touchpoint. |
+| 3 | `rental-modernization-wireframes` | Wireframes & Reservation Hub: Mapped the end-to-end experience through wireframes, bringing emails, SMS, and web into a single Reservation Hub. The new structure also created space for upgrades while organizing reservation, payment, and driver information into clear, collapsible sections. |
+| 4 | `rental-modernization-chat-bot` | AI Assistant: Replaced the traditional help center with an AI-powered assistant capable of answering questions in natural language, reducing friction before customers needed to contact support. |
 
 **Card thumbnail:** `/public/images/case-study/rental-modernization/rental-modernization-thumb.webp`
 
 **Do not publish:** internal cost figures, call center spend, contact volumes, wait times, or projected reduction percentages. The scale is conveyed as "thousands of avoidable support calls every day" — nothing more specific. Business analysis came from Sales and Product; the case study covers the UX contribution only.
+
+---
+
+## Case Study 03 — Making every step easier
+
+**Status:** Protected (NDA). Guarded on mount.
+**Route:** `/case-study/rental-modernization-2`
+**Client anonymization:** same client as Case Study 02 — same rules apply. Never name the company.
+
+| | |
+|---|---|
+| Title | Making every step easier |
+| Meta | Travel · Car Rental · B2C · 2025 |
+| Roles | UX/UI DESIGN · DIGITAL MODERNIZATION · PRODUCT STRATEGY |
+| Tools | Figma · Miro |
+
+**Overview**
+
+I joined to **improve the booking experience** and **increase conversion** across the platform. I dug into user feedback, mapped the existing flows, and worked closely with different teams to understand what was really happening behind the numbers, where the experience felt **heavy, outdated, and inconsistent** between mobile and desktop.
+
+I shipped many improvements throughout the project. These are three of the most impactful: making **filters actually usable**, adding a **stepper** that gives clarity to the buying flow, and building a **consistent visual system** for promotions.
+
+*Bold spans use `Bold` (Body-3-Semibold): improve the booking experience · increase conversion · heavy, outdated, and inconsistent · filters actually usable · stepper · consistent visual system*
+
+**Image sections** (right column, in order — three chapters, each with a Headline title, separated by a `border-light` divider)
+
+| # | Chapter | Asset | Comment |
+|---|---|---|---|
+| 1 | Filters that actually work | `rental-modernization-2-filter-header` | A consistent filter experience: Desktop and mobile had different layouts and behaviors. I unified both into a coherent system and made selected filters easier to identify. |
+| 2 | Filters that actually work | `rental-modernization-2-filter` | Filter logic: Filters depend on each other. Selecting a sports car, for example, should disable options like 9+ luggage. I reworked these dependencies to make the filtering logic consistent and intuitive. |
+| 3 | A clear path to checkout. | `rental-modernization-2-steps-header` | A clearer booking flow: The desktop experience lacked a stepper, forcing users to restart to change previous selections. I introduced a stepper to give users control over their progress. |
+| 4 | A clear path to checkout. | `rental-modernization-2-steps` | Progress without losing context: The stepper keeps previous selections visible and editable without losing progress. A live price breakdown updates as extras, promotions, and payment methods change, keeping users informed throughout the booking. |
+| 5 | Promotions that sell. Before → After | `rental-modernization-2-deals` | A better Deals experience: Despite high traffic, the page had low conversion and lacked visual hierarchy. I standardized promotion formats and built reusable templates for Marketing, making deals easier to scan and more focused on driving action. |
+
+**Card thumbnail:** `/public/images/case-study/rental-modernization-2/rental-modernization-2-thumb.webp`
+
+---
+
+## Shared — every case study
+
+**More work.** — block at the end of the right column. Title: *More work.* Unlocked: cards for the other case studies (title + industry · year). Locked: the same `ProtectedWork` lock/unlock UI as on home.
 
 ---
 
