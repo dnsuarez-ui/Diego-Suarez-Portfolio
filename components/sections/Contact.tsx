@@ -3,7 +3,7 @@ import FadeUp from '@/components/ui/FadeUp'
 import ContactLinks from '@/components/ui/ContactLinks'
 
 const footerLockup = (
-  <span className="flex items-center gap-2 whitespace-nowrap font-sans text-light-gray">
+  <span className="flex items-center gap-2 whitespace-nowrap font-sans text-light-gray max-md:hidden">
     <span className="font-bold text-caption uppercase text-off-white">Diego Suarez</span>
     <span className="font-normal text-body1">/</span>
     <span className="font-normal text-caption uppercase">Digital Product Design</span>
