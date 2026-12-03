@@ -190,7 +190,7 @@ The one exception: while `EmbedModal` is open, the native system cursor takes ov
 ## 6. Page structure
 
 ### Home (`app/page.tsx`)
-Hero → Work → About → Contact → Footer.
+Hero → Work → About → Contact. No nav links and no footer — by decision, do not add them.
 
 Work section order: Serveo row → `ProtectedWork` → protected case study cards (conditional) → About.
 

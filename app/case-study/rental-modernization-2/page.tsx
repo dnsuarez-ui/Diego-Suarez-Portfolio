@@ -28,23 +28,28 @@ const overviewParagraphs: ReactNode[] = [
 ]
 
 const filterExperienceComment: CommentContent = {
-  text: 'The filter experience was completely different on desktop and mobile, inconsistent layout, inconsistent behavior. First step was unifying both platforms into a single coherent system. The existing design also gave users no visibility into what was actively selected, so I redesigned the interaction to make filter state always clear.',
+  lead: 'A consistent filter experience:',
+  text: 'Desktop and mobile had different layouts and behaviors. I unified both into a coherent system and made selected filters easier to identify.',
 }
 
 const filterInterdependencyComment: CommentContent = {
-  text: 'One of the main challenges was filter interdependency, understanding which options should disable when others are selected. For example, selecting a sports car should automatically disable ‘Luggage 9+’ since it’s physically impossible. This required rethinking the entire filter logic from scratch.',
+  lead: 'Filter logic:',
+  text: 'Filters depend on each other. Selecting a sports car, for example, should disable options like 9+ luggage. I reworked these dependencies to make the filtering logic consistent and intuitive.',
 }
 
 const stepperFrictionComment: CommentContent = {
-  text: 'The desktop app had no clear stepper in the booking flow. Users couldn’t go back or edit previous steps without restarting the entire process. I took on reducing that friction by designing a modern stepper that gives users full control over their progress.',
+  lead: 'A clearer booking flow:',
+  text: 'The desktop experience lacked a stepper, forcing users to restart to change previous selections. I introduced a stepper to give users control over their progress.',
 }
 
 const stepperDetailComment: CommentContent = {
-  text: 'I mapped every step in the flow and designed a stepper that shows what was selected in each previous stage, with the ability to go back and edit without losing progress. It also displays a live price breakdown that updates as extras, promotions, and payment methods are added, so users always know where they are, what they did, and what comes next.',
+  lead: 'Progress without losing context:',
+  text: 'The stepper keeps previous selections visible and editable without losing progress. A live price breakdown updates as extras, promotions, and payment methods change, keeping users informed throughout the booking.',
 }
 
 const promotionsComment: CommentContent = {
-  text: 'The promotions page had high traffic but low conversion, cluttered with text, inconsistent banners, and no visual hierarchy to guide the user’s eye. I standardized formats by promotion type, built reusable templates so marketing could operate independently, and restructured the content to prioritize the information that drives action. Less noise, stronger calls to action, and a scannable layout that actually converts.',
+  lead: 'A better Deals experience:',
+  text: 'Despite high traffic, the page had low conversion and lacked visual hierarchy. I standardized promotion formats and built reusable templates for Marketing, making deals easier to scan and more focused on driving action.',
 }
 
 const FIGJAM_BOARD = '3hhCjLMyG9YVFcYW7CPKjA/Diego-Suarez---Portfolio---CS-Private-'
@@ -74,7 +79,7 @@ export default function RentalModernization2CaseStudyPage() {
             </FadeUp>
             <div className="flex flex-col gap-4">
               <FadeUp delay={0.08}>
-                <Comment>{filterExperienceComment.text}</Comment>
+                <Comment lead={filterExperienceComment.lead}>{filterExperienceComment.text}</Comment>
               </FadeUp>
               <FadeUp delay={0.16}>
                 <CaseImage
@@ -87,7 +92,7 @@ export default function RentalModernization2CaseStudyPage() {
             </div>
             <div className="flex flex-col gap-4">
               <FadeUp delay={0.24}>
-                <Comment>{filterInterdependencyComment.text}</Comment>
+                <Comment lead={filterInterdependencyComment.lead}>{filterInterdependencyComment.text}</Comment>
               </FadeUp>
               <FadeUp delay={0.32}>
                 <CaseImage
@@ -112,7 +117,7 @@ export default function RentalModernization2CaseStudyPage() {
             </FadeUp>
             <div className="flex flex-col gap-4">
               <FadeUp delay={0.08}>
-                <Comment>{stepperFrictionComment.text}</Comment>
+                <Comment lead={stepperFrictionComment.lead}>{stepperFrictionComment.text}</Comment>
               </FadeUp>
               <FadeUp delay={0.16}>
                 <CaseImage
@@ -125,7 +130,7 @@ export default function RentalModernization2CaseStudyPage() {
             </div>
             <div className="flex flex-col gap-4">
               <FadeUp delay={0.24}>
-                <Comment>{stepperDetailComment.text}</Comment>
+                <Comment lead={stepperDetailComment.lead}>{stepperDetailComment.text}</Comment>
               </FadeUp>
               <FadeUp delay={0.32}>
                 <CaseImage
@@ -150,7 +155,7 @@ export default function RentalModernization2CaseStudyPage() {
             </FadeUp>
             <div className="flex flex-col gap-4">
               <FadeUp delay={0.08}>
-                <Comment>{promotionsComment.text}</Comment>
+                <Comment lead={promotionsComment.lead}>{promotionsComment.text}</Comment>
               </FadeUp>
               <FadeUp delay={0.16}>
                 <CaseImage
