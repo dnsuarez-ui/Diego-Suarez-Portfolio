@@ -43,6 +43,16 @@ export const caseStudies: CaseStudySummary[] = [
     thumbnail: '/images/case-study/rental-modernization-2/rental-modernization-2-thumb.webp',
     isProtected: true,
   },
+  {
+    slug: 'every-brand',
+    number: '04',
+    title: 'One platform, every brand',
+    industry: 'Fintech · Wealth Program · B2B2C',
+    year: '2023',
+    roles: ['UX/UI Design', 'Design System', 'White Label'],
+    thumbnail: '/images/case-study/every-brand/every-brand-thumb.webp',
+    isProtected: true,
+  },
 ]
 
 export function getCaseStudy(slug: string): CaseStudySummary {

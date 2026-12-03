@@ -31,6 +31,7 @@ const config: Config = {
       },
       fontFamily: {
         sans: ['var(--font-instrument-sans)', 'sans-serif'],
+        mono: ['var(--font-jetbrains-mono)', 'monospace'],
       },
       // Type scale — names and values mirror the Figma text styles 1:1.
       // Values live in app/globals.css (custom properties) so the mobile
@@ -47,6 +48,7 @@ const config: Config = {
         body2: typeToken('body2'),
         body3: typeToken('body3'),
         caption: typeToken('caption'),
+        code: typeToken('code'),
       },
       transitionDuration: {
         // Every hover transition on the site — one value, see globals.css.

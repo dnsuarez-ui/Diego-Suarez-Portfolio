@@ -33,6 +33,7 @@ A Senior Developer reviewing this codebase must find it impeccable.
 - Tailwind CSS — **one structural breakpoint, `md` (768px), fluid on either side of it.** `md` is the only breakpoint: it switches the layout (one column ↔ two, window ↔ `main` as scroll container) and the heading scale (see §4 Typography). Never add another breakpoint, and never restate 768 by hand — in CSS use `@media screen(md)`, in markup `md:` / `max-md:`. Within each side, spacing and containers stay fluid (`clamp()`, relative units).
 - Framer Motion — all animation
 - Instrument Sans (400, 500, 600, 700 — normal style only, no italic) via Google Fonts
+- JetBrains Mono (400 only) via Google Fonts — code panels only (`font-mono`, `code` text style)
 - Vercel + GitHub
 
 **Analytics:** `@vercel/analytics` and `@vercel/speed-insights` mount in `app/layout.tsx` after `{children}`, on every route including password-protected case studies. No `track()` calls (custom events are Vercel Pro-only). No consent banner — Vercel Web Analytics is cookieless. Both must be enabled manually in the Vercel dashboard after deploy; they record in production only, never on localhost.
@@ -61,7 +62,7 @@ Right-column content arrives as a render-prop: `children: (openEmbed) => ReactNo
 
 `rental-modernization` is the reference pattern. **Never hand-copy the shell into a new case study.**
 
-Shared UI in `components/ui/`: `Bold`, `CaseImage`, `Comment`, `FadeUp`, `MobilePopup`, `ContactLinks`, `Tag`/`TagList`, `TertiaryAction`, `HoverUnderline`. Icons (including the copy-email glyph) always go through the shared `Icon` component (`components/ui/Icon.tsx`) — never a one-off bespoke SVG component.
+Shared UI in `components/ui/`: `Bold`, `CaseImage`, `Comment`, `FadeUp`, `MobilePopup`, `ContactLinks`, `Tag`/`TagList`, `TertiaryAction`, `HoverUnderline`, `Tabs`, `CssVariablesCode`, `BrandSwitcher`. Icons (including the copy-email glyph) always go through the shared `Icon` component (`components/ui/Icon.tsx`) — never a one-off bespoke SVG component.
 
 Right-column scroll reveals in every case study use `FadeUp` (`components/ui/FadeUp.tsx`) — never a hand-rolled `motion.div`. Each comment/image is its own `<FadeUp>`; within one visual section (a comment + its image(s)), stagger children by `delay={0.08 * index}`, resetting to 0 at the start of each new section. This is standardized across Serveo, `rental-modernization` and `rental-modernization-2` — apply it identically to every future case study.
 
@@ -142,7 +143,7 @@ Case study pages invert the palette: `cs-bg` background with black primary text.
 
 **Rules:** no gradients except the hero ambient light and the `ScrollFade` edge mask (transparency only, no color). No shadows, except the `shadow-comment` token on `Comment` and `MobilePopup` (both per Figma). No border-radius on structural elements — zero, everywhere.
 
-### Typography — Instrument Sans only
+### Typography — Instrument Sans, plus JetBrains Mono for code
 
 Weights: 400 (body, metadata, nav) · 500 (row numbers, "Proof" label) · 600 (inline emphasis via `Bold`, comment leads, card sub-headings, email/LinkedIn links) · 700 ("I make products feel" — H2-Bold — and "complex"; "obvious" at 110% — H1-Bold; wordmark; section titles). No italic is currently used anywhere on the site — only the `normal` style is loaded from `next/font`.
 
@@ -160,6 +161,7 @@ Weights: 400 (body, metadata, nav) · 500 (row numbers, "Proof" label) · 600 (i
 | `body2` | 16 / 24 | same | 0.08em |
 | `body3` | 14 / 20 | same | 0.04em |
 | `caption` | 11 / 14 | same | 0.16em (always uppercase) |
+| `code` | 11 / 18 | same | 0 — JetBrains Mono (`font-mono`), code panels only |
 
 On mobile H1–H3 each step down two levels; that mapping is declared once in `globals.css` (`@media screen(md)`) and nowhere else. Sizes are in `rem` so they respect the user's browser font-size setting.
 
@@ -180,6 +182,9 @@ Every Figma component that exists in code is **one** shared component with the *
 - **`Tag` / `TagList`** (`pill` / `pills-container`) — caption uppercase, 1px border, padding 4/8; list gap 16px across, 8px between wrapped rows. Home and case studies use the same component.
 - **`ContactLinks`** — email + copy-to-clipboard + LinkedIn, `body2` semibold, 32px apart. One component for the home Contact section and the case study sidebar (it owns the copy state).
 - **`MobilePopup`** (`mobile-popup`) — see §6.
+- **`Tabs`** (`tabs`) — each tab a fixed 100×40 box, `caption` uppercase, 16px apart, centered. Default: regular `pure-black`. Hover: a 2px `pure-black` underline grows from the left (`duration-hover`). Selected: semibold, `accent-orange` text and 2px underline. WAI-ARIA tabs keyboard pattern (←/→, Home/End). When the row is wider than its container (mobile) it scrolls horizontally on its own, scrollbar hidden — the one sanctioned horizontal scroll (see §8).
+- **`CssVariablesCode`** — code panel of CSS custom properties: `surface` background, 16px padding, `code` text style; comments `light-gray`, names `off-white`, values `accent-orange`. Columns wrap when narrow. On change, only the values that differ are erased and typed back in, in parallel, over 0.4s; instant with reduced motion.
+- **`BrandSwitcher`** — white-label showcase: `Tabs` → `CssVariablesCode` → screens grid (2 columns from `md`, 1 below), all 16px apart. Switching brand: screens drop to a pulsing `border-light` skeleton while the values type in, then the skeleton fades out (0.2s) over the new brand. Every brand's screens stay mounted (stacked, one visible) so switching never waits on the network. Every brand lists its screens in the same order (one screen type per slot), so switching swaps like for like. Screens aren't clickable. Optional `bordered` outlines a brand's screens in `border-light` (wireframes).
 - Not yet in code: `min-button` (the copy-email button keeps its current size by decision).
 
 **Themes, not copies.** A component that appears on both the dark home and the light case study takes `theme: 'dark' | 'light'` (`lib/theme.ts`) and maps it to tokens internally (`Tag`: `light-gray` on dark, `pure-black` on light; `ContactLinks`: `off-white` on dark, `pure-black` on light). Never duplicate a component per page to change its colors.
@@ -243,6 +248,7 @@ Current case studies:
 - **Serveo** — public
 - **rental-modernization** — protected, and the reference pattern for everything new
 - **rental-modernization-2** — protected, second chapter of the same car-rental project ("Making every step easier")
+- **every-brand** — protected, white-label wealth program ("One platform, every brand"); its right column is built around `BrandSwitcher`
 
 **`MobilePopup`** — mounted by `CaseStudyPageShell`, so every case study gets it. Below `md` only (`md:hidden`). Floating box 8px from the screen sides and 32px from the bottom: `pure-black`, padding 8, `shadow-comment`; title `body1` bold and text `body3`, both `off-white`; full-width `PrimaryAction` "Got it!". Shown every time a case study opens; closes on "Got it!" or the user's first scroll (it ignores the shell's own scroll reset). Copy in `docs/CONTENT.md`.
 
@@ -257,7 +263,7 @@ Current case studies:
 - **Removing `{ scroll: false }`** to fix a scroll bug.
 - **Copying the case study shell** into a new page instead of consuming it.
 - **Reading `protectedWorkAccess` directly** instead of via `hasValidAccess()`.
-- **Hardcoded hex values** anywhere in prompts or code.
+- **Hardcoded hex values** anywhere in prompts or code. The one exception is hex shown *as content* — a brand's colors printed in a `CssVariablesCode` panel are text, not styling.
 - **Inventing sizes.** A type size, a component height or a duration that isn't in Figma or in this file. The type scale and the primary button once shipped with invented fluid values that drifted from Figma.
 - **Editing `tailwind.config.ts` and judging the result on the running dev server.** Tailwind caches the config; the change only shows after the dev server restarts. `globals.css` changes do hot-reload.
 
@@ -267,7 +273,7 @@ Current case studies:
 
 - WCAG 2.1 AA contrast maintained throughout
 - No lorem ipsum anywhere
-- No horizontal scroll at any viewport
+- No horizontal scroll at any viewport — the page never scrolls sideways. The only exception is a `Tabs` row scrolling inside its own container on mobile.
 - `accent-orange` never appears twice in one viewport
 - Zero border-radius on structural elements
 - Components live in `components/ui/`, `components/sections/`, `components/layouts/`, `components/providers/`

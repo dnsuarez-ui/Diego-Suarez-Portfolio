@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Instrument_Sans } from 'next/font/google'
+import { Instrument_Sans, JetBrains_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import GrainOverlay from '@/components/ui/GrainOverlay'
@@ -15,6 +15,15 @@ const instrumentSans = Instrument_Sans({
   display: 'swap',
 })
 
+// Code only (the `code` text style) — regular weight is the only one used.
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal'],
+  variable: '--font-jetbrains-mono',
+  display: 'swap',
+})
+
 export const metadata: Metadata = {
   title: 'Diego Suarez — Digital Product Designer',
   description: 'I make complex products feel obvious.',
@@ -22,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={instrumentSans.variable}>
+    <html lang="en" className={`${instrumentSans.variable} ${jetBrainsMono.variable}`}>
       <head>
         <link
           rel="stylesheet"
