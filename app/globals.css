@@ -11,6 +11,73 @@
   --color-border-dark: #1A1A1A;
   --color-border-light: #DADADA;
   --color-error: #FF3B30;
+  /* Figma: Off-White-hover — off-white at 60% */
+  --color-off-white-hover: color-mix(in srgb, var(--color-off-white) 60%, transparent);
+
+  /* Every hover transition on the site (Tailwind: duration-hover). */
+  --duration-hover: 200ms;
+
+  /*
+   * Type scale — mirrors the Figma text styles 1:1 (rem = px / 16).
+   * Body, Caption and Headline are identical on every screen.
+   * Headings: the Figma scale is declared once below; on mobile H1–H3 each
+   * step down two levels (H1 → H3 values, H2 → H4, H3 → H5) and switch to
+   * their own values at the md breakpoint. H4 and H5 never change.
+   */
+  --scale-h1-size: 6rem;        /* 96 */
+  --scale-h1-leading: 6rem;     /* 96 */
+  --scale-h2-size: 5.5rem;      /* 88 */
+  --scale-h2-leading: 6.75rem;  /* 108 */
+  --scale-h3-size: 4.5rem;      /* 72 */
+  --scale-h3-leading: 5.5rem;   /* 88 */
+  --scale-h4-size: 3.5rem;      /* 56 */
+  --scale-h4-leading: 4.25rem;  /* 68 */
+  --scale-h5-size: 2.75rem;     /* 44 */
+  --scale-h5-leading: 3.375rem; /* 54 */
+  --scale-heading-tracking: -0.02em;
+
+  --text-h1-size: var(--scale-h3-size);
+  --text-h1-leading: var(--scale-h3-leading);
+  --text-h1-tracking: var(--scale-heading-tracking);
+  --text-h2-size: var(--scale-h4-size);
+  --text-h2-leading: var(--scale-h4-leading);
+  --text-h2-tracking: var(--scale-heading-tracking);
+  --text-h3-size: var(--scale-h5-size);
+  --text-h3-leading: var(--scale-h5-leading);
+  --text-h3-tracking: var(--scale-heading-tracking);
+  --text-h4-size: var(--scale-h4-size);
+  --text-h4-leading: var(--scale-h4-leading);
+  --text-h4-tracking: var(--scale-heading-tracking);
+  --text-h5-size: var(--scale-h5-size);
+  --text-h5-leading: var(--scale-h5-leading);
+  --text-h5-tracking: var(--scale-heading-tracking);
+
+  --text-headline-size: 1.5rem;       /* 24 */
+  --text-headline-leading: 1.75rem;   /* 28 */
+  --text-headline-tracking: -0.02em;
+  --text-body1-size: 1.125rem;        /* 18 */
+  --text-body1-leading: 1.5rem;       /* 24 */
+  --text-body1-tracking: 0em;
+  --text-body2-size: 1rem;            /* 16 */
+  --text-body2-leading: 1.5rem;       /* 24 */
+  --text-body2-tracking: 0.08em;
+  --text-body3-size: 0.875rem;        /* 14 */
+  --text-body3-leading: 1.25rem;      /* 20 */
+  --text-body3-tracking: 0.04em;
+  --text-caption-size: 0.6875rem;     /* 11 */
+  --text-caption-leading: 0.875rem;   /* 14 */
+  --text-caption-tracking: 0.16em;
+}
+
+@media screen(md) {
+  :root {
+    --text-h1-size: var(--scale-h1-size);
+    --text-h1-leading: var(--scale-h1-leading);
+    --text-h2-size: var(--scale-h2-size);
+    --text-h2-leading: var(--scale-h2-leading);
+    --text-h3-size: var(--scale-h3-size);
+    --text-h3-leading: var(--scale-h3-leading);
+  }
 }
 
 *, *::before, *::after {

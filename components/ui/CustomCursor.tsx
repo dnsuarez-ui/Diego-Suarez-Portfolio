@@ -107,7 +107,7 @@ export default function CustomCursor() {
       <div
         className={[
           'absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 rounded-full',
-          'transition-[width,height,background-color,border-width,border-color,opacity] duration-150 ease-[ease]',
+          'transition-[width,height,background-color,border-width,border-color,opacity] duration-hover ease-[ease]',
           clicking && !isExplore ? CLICK_SIZE_CLASSES : SIZE_CLASSES[dotState],
           STYLE_CLASSES[dotState],
           isExplore ? 'opacity-0' : 'opacity-100',
@@ -117,7 +117,7 @@ export default function CustomCursor() {
         className={[
           'absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 origin-center whitespace-nowrap',
           'bg-accent-orange px-4 py-3 font-sans font-normal text-body3 text-pure-black',
-          'transition-[transform,opacity] duration-150 ease-[ease]',
+          'transition-[transform,opacity] duration-hover ease-[ease]',
           isExplore
             ? `opacity-100 ${clicking ? EXPLORE_CLICK_SCALE_CLASS : 'scale-100'}`
             : 'opacity-0 scale-0',

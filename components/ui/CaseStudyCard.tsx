@@ -3,14 +3,15 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { MouseEvent } from 'react'
-import Tag from '@/components/ui/Tag'
+import { TagList } from '@/components/ui/Tag'
 import Icon from '@/components/ui/Icon'
 import { useCaseStudyNavigation } from '@/components/providers/PageTransition'
 
 interface CaseStudyCardProps {
   number: string
   title: string
-  subtitle: string
+  industry: string
+  year: string
   thumbnail: string
   href: string
   tags: string[]
@@ -29,7 +30,8 @@ interface CaseStudyCardProps {
 export default function CaseStudyCard({
   number,
   title,
-  subtitle,
+  industry,
+  year,
   thumbnail,
   href,
   tags,
@@ -45,16 +47,16 @@ export default function CaseStudyCard({
       href={href}
       onClick={(e) => handleClick(e, href)}
       data-clickable="true"
-      className="group flex flex-wrap items-start gap-4 py-6 px-2 cursor-pointer hover:bg-surface transition-colors duration-200 max-md:flex-col"
+      className="group flex flex-wrap items-start gap-4 py-6 px-2 cursor-pointer hover:bg-surface transition-colors duration-hover max-md:flex-col"
     >
       <span
         aria-hidden={!showNumber}
-        className={`flex w-4 shrink-0 items-center justify-center font-sans font-medium text-caption uppercase text-light-gray ${showNumber ? '' : 'invisible'}`}
+        className={`flex w-4 shrink-0 items-center justify-center font-sans font-normal text-caption uppercase text-light-gray ${showNumber ? '' : 'invisible'}`}
       >
         {number}
       </span>
 
-      <div className="flex flex-wrap items-center gap-stack-md flex-1 min-w-0">
+      <div className="flex flex-wrap items-center gap-8 flex-1 min-w-0">
         <div className="relative aspect-video flex-[0_1_min(100%,203px)] max-md:flex-[1_1_100%] overflow-hidden">
           <Image
             src={thumbnail}
@@ -66,18 +68,18 @@ export default function CaseStudyCard({
         </div>
 
         <div className="flex flex-col justify-center gap-4 min-w-0 flex-[1_1_min(100%,200px)]">
-          <h3 className="font-sans font-bold text-body1 text-off-white">{title}</h3>
-          <span className="font-sans font-normal text-body2 text-light-gray">{subtitle}</span>
-        </div>
-
-        {showTags && (
-          <div className="flex flex-wrap items-center justify-end gap-3 ml-auto max-md:justify-start max-md:ml-0">
-            {tags.map(tag => <Tag key={tag}>{tag}</Tag>)}
+          <h3 className="font-sans font-semibold text-headline text-off-white">{title}</h3>
+          {/* Desktop: data left, pills right. Mobile: pills below the data. */}
+          <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-4 max-md:flex-col max-md:items-start">
+            <span className="font-sans font-normal text-body2 text-light-gray">
+              {industry} • {year}
+            </span>
+            {showTags && <TagList tags={tags} theme="dark" />}
           </div>
-        )}
+        </div>
       </div>
 
-      <span className="flex items-center justify-center w-8 h-8 shrink-0 font-sans text-headline text-off-white group-hover:text-accent-orange transition-colors duration-200 max-md:hidden">
+      <span className="flex items-center justify-center w-8 h-8 shrink-0 font-sans text-headline text-off-white group-hover:text-accent-orange transition-colors duration-hover max-md:hidden">
         <Icon name="arrow-up-right" className="h-[1em] w-[1em]" />
       </span>
     </Link>

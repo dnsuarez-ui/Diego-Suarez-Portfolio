@@ -24,7 +24,7 @@ export default function CaseImage({ src, alt, width, height, embedUrl, onOpenEmb
         type="button"
         onClick={() => onOpenEmbed({ url: embedUrl, title: alt })}
         data-cursor="explore"
-        className="block w-full p-0 text-left transition-opacity duration-150 ease-[ease] hover:opacity-90"
+        className="block w-full p-0 text-left transition-opacity duration-hover ease-[ease] hover:opacity-90"
       >
         {image}
       </button>

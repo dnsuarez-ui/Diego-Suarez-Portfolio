@@ -13,10 +13,11 @@ import {
 } from '@/components/providers/PageTransition'
 import EmbedModal from '@/components/ui/EmbedModal'
 import Icon from '@/components/ui/Icon'
+import ContactLinks from '@/components/ui/ContactLinks'
+import { TagList } from '@/components/ui/Tag'
+import MobilePopup from '@/components/ui/MobilePopup'
 import { useProtectedCaseStudyGuard } from '@/lib/useProtectedCaseStudyGuard'
 import type { FigmaEmbed } from '@/lib/figmaEmbed'
-
-const CONTACT_EMAIL = 'dnsuarez@gmail.com'
 
 export interface CaseStudyPageShellProps {
   title: string
@@ -40,7 +41,6 @@ export default function CaseStudyPageShell({
   isProtected,
   children,
 }: CaseStudyPageShellProps) {
-  const [copied, setCopied] = useState(false)
   const [entered, setEntered] = useState(false)
   const [embed, setEmbed] = useState<FigmaEmbed | null>(null)
   const isExiting = useExitFade()
@@ -70,12 +70,6 @@ export default function CaseStudyPageShell({
     return null
   }
 
-  const handleCopyEmail = async () => {
-    await navigator.clipboard.writeText(CONTACT_EMAIL)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1000)
-  }
-
   const handleBackClick = (e: MouseEvent) => {
     e.preventDefault()
     navigate('/')
@@ -97,11 +91,11 @@ export default function CaseStudyPageShell({
       }`}
     >
       <header className="fixed top-0 left-0 right-0 z-50 flex items-center bg-cs-bg px-6 py-4 md:h-20 md:py-0">
-        <Link href="/" onClick={handleBackClick} className="flex items-center gap-2 font-sans text-body1">
-          <Icon name="arrow-left" className="h-[1em] w-[1em] text-pure-black" />
-          <span className="font-bold text-pure-black">Diego Suarez</span>
-          <span className="text-border-dark">/</span>
-          <span className="text-light-gray">Digital Product Design</span>
+        <Link href="/" onClick={handleBackClick} className="flex items-center gap-2 font-sans text-body3 text-pure-black">
+          <Icon name="arrow-left" className="h-[1em] w-[1em]" />
+          <span className="font-bold">Diego Suarez</span>
+          <span>/</span>
+          <span>Digital Product Design</span>
         </Link>
       </header>
 
@@ -111,31 +105,21 @@ export default function CaseStudyPageShell({
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: 'easeOut' }}
-            className="flex flex-col gap-8 pt-[34px] md:pt-0"
+            className="flex flex-col gap-6 pt-[34px] md:pt-0"
           >
             <div className="flex flex-col gap-4">
-              <h1 className="font-sans font-bold text-section-title tracking-[-0.02em] text-pure-black">
+              <h1 className="font-sans font-bold text-h4 text-pure-black">
                 {title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-2 font-sans text-body3 text-pure-black">
+              <div className="flex flex-col gap-2 font-sans text-body3 text-pure-black">
                 <span>{industry}</span>
-                <span className="h-1 w-1 shrink-0 bg-pure-black" />
                 <span>{year}</span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 font-sans text-body3 text-pure-black">
                 <span className="font-bold">Role:</span>
-                <div className="flex flex-wrap gap-4">
-                  {roles.map((role) => (
-                    <span
-                      key={role}
-                      className="border border-pure-black px-2 py-1 font-sans text-caption uppercase text-pure-black"
-                    >
-                      {role}
-                    </span>
-                  ))}
-                </div>
+                <TagList tags={roles} theme="light" />
               </div>
             </div>
 
@@ -148,57 +132,10 @@ export default function CaseStudyPageShell({
                   </p>
                 ))}
               </div>
-              <p className="font-sans text-body3 text-pure-black">
-                <span className="font-bold">Tools: </span>
-                {tools}
-              </p>
+              <p className="font-sans text-body3 text-pure-black">Tools: {tools}</p>
             </div>
 
-            <div className="flex flex-col gap-3 md:flex-row md:items-center md:gap-6">
-              <div className="flex items-center gap-1">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="group relative inline-block font-sans font-semibold text-body2 text-pure-black pb-1"
-                >
-                  {CONTACT_EMAIL}
-                  <span className="absolute bottom-0 left-0 h-px w-0 bg-accent-orange group-hover:w-full group-hover:transition-[width] group-hover:duration-300 group-hover:ease-out" />
-                </a>
-
-                <div className="group/copy relative">
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="flex h-6 w-6 items-center justify-center text-light-gray transition-colors duration-200 hover:text-pure-black"
-                  >
-                    <Icon name="copy" className="h-3.5 w-3.5" />
-                  </button>
-                  <span
-                    role="tooltip"
-                    className={`pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap border border-border-light bg-cs-bg px-2 py-1 font-sans text-caption uppercase transition-opacity duration-200 ${
-                      copied ? 'opacity-100 text-accent-orange' : 'opacity-0 group-hover/copy:opacity-100 text-light-gray'
-                    }`}
-                  >
-                    {copied ? 'Copied!' : 'Copy email'}
-                  </span>
-                </div>
-              </div>
-
-              <a
-                href="https://www.linkedin.com/in/dnsuarez/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-1 font-sans font-semibold text-body2 text-pure-black"
-              >
-                <span className="relative inline-block pb-1">
-                  Linkedin
-                  <span className="absolute bottom-0 left-0 h-px w-0 bg-accent-orange group-hover:w-full group-hover:transition-[width] group-hover:duration-300 group-hover:ease-out" />
-                </span>
-                <span>
-                  <Icon name="arrow-up-right" className="h-[1em] w-[1em]" />
-                </span>
-              </a>
-            </div>
+            <ContactLinks theme="light" />
           </motion.div>
         }
       >
@@ -206,6 +143,7 @@ export default function CaseStudyPageShell({
       </CaseStudyLayout>
 
       <EmbedModal embed={embed} onClose={() => setEmbed(null)} />
+      <MobilePopup />
     </motion.div>
   )
 }
