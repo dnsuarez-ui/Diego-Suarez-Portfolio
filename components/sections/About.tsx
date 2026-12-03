@@ -40,8 +40,8 @@ const bodyParagraphs = [
 
 const logos = [
   { src: '/images/figma/logo-coca-cola.svg', alt: 'Coca-Cola', w: 78, h: 24 },
-  { src: '/images/figma/logo-2.svg', alt: 'Red Bull', w: 100, h: 16 },
-  { src: '/images/figma/logo-3.svg', alt: 'Ref Group', w: 41, h: 22 },
+  { src: '/images/figma/logo-2.svg', alt: 'Red Bull', w: 144, h: 23 },
+  { src: '/images/figma/logo-3.svg', alt: 'Ref Group', w: 59, h: 32 },
 ]
 
 export default function About() {
@@ -53,11 +53,11 @@ export default function About() {
     <section id="about" ref={sectionRef}>
       <div className="max-w-[1440px] mx-auto px-section-x py-section-y">
         <FadeUp>
-          <SectionLabel className="mb-12">From graphic design to product strategy</SectionLabel>
+          <SectionLabel className="mb-6">From graphic design to product strategy</SectionLabel>
         </FadeUp>
 
         <FadeUp delay={0.05}>
-          <h2 className="font-sans font-bold text-section-title text-off-white mb-8">
+          <h2 className="font-sans font-bold text-h3 text-off-white mb-8">
             Every step shaped the next.
           </h2>
         </FadeUp>
@@ -70,15 +70,14 @@ export default function About() {
                 <div key={job.company}>
                   <div className="h-px bg-border-dark" />
                   <div className="flex flex-col gap-2 py-6">
-                    <span className="font-sans font-normal text-body3 text-off-white">
+                    <span className="font-sans font-normal text-body3 text-light-gray">
                       {job.period}
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-sans font-semibold text-body2 text-off-white">
+                      <span className="font-sans font-semibold text-body1 text-off-white">
                         {job.company}
                       </span>
-                      <span className="w-[2px] h-[2px] rounded-none bg-border-dark max-md:hidden" />
-                      <span className="font-sans font-normal text-body2 text-off-white max-w-md">
+                      <span className="font-sans font-normal text-body1 text-off-white max-w-md">
                         {job.role}
                       </span>
                     </div>
@@ -94,9 +93,9 @@ export default function About() {
           <FadeUp delay={0.15} className="min-w-0 flex-[0_1_min(100%,428px)]">
             <motion.div
               style={{ y: sidebarY }}
-              className="flex flex-col justify-between gap-8 border border-border-dark bg-surface p-8"
+              className="flex flex-col justify-between gap-8 bg-surface p-8"
             >
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-6">
                 <h3 className="font-sans font-semibold text-headline text-off-white">
                   15+ years designing for humans.
                 </h3>

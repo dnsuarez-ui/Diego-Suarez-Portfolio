@@ -30,7 +30,7 @@ A Senior Developer reviewing this codebase must find it impeccable.
 ## 2. Stack
 
 - Next.js 14 (App Router) + TypeScript
-- Tailwind CSS — fluid: `clamp()` and relative units, **no fixed breakpoints**
+- Tailwind CSS — **one structural breakpoint, `md` (768px), fluid on either side of it.** `md` is the only breakpoint: it switches the layout (one column ↔ two, window ↔ `main` as scroll container) and the heading scale (see §4 Typography). Never add another breakpoint, and never restate 768 by hand — in CSS use `@media screen(md)`, in markup `md:` / `max-md:`. Within each side, spacing and containers stay fluid (`clamp()`, relative units).
 - Framer Motion — all animation
 - Instrument Sans (400, 500, 600, 700 — normal style only, no italic) via Google Fonts
 - Vercel + GitHub
@@ -49,7 +49,7 @@ These exist because each one was a real bug that cost real time. Do not undo the
 
 `components/layouts/CaseStudyPageShell.tsx` owns:
 - Outer `motion.div`, `entered` / `isExiting` transition wiring
-- `handleCopyEmail`, `handleBackClick`
+- `handleBackClick`
 - Header / breadcrumb
 - Full sidebar: title, meta, roles, overview, tools, contact row
 - `EmbedModal` state and `<EmbedModal/>` (see 3.3)
@@ -61,7 +61,7 @@ Right-column content arrives as a render-prop: `children: (openEmbed) => ReactNo
 
 `rental-modernization` is the reference pattern. **Never hand-copy the shell into a new case study.**
 
-Shared UI in `components/ui/`: `Bold`, `CaseImage`, `Comment`, `FadeUp`. Icons (including the copy-email glyph) always go through the shared `Icon` component (`components/ui/Icon.tsx`) — never a one-off bespoke SVG component.
+Shared UI in `components/ui/`: `Bold`, `CaseImage`, `Comment`, `FadeUp`, `MobilePopup`, `ContactLinks`, `Tag`/`TagList`, `TertiaryAction`, `HoverUnderline`. Icons (including the copy-email glyph) always go through the shared `Icon` component (`components/ui/Icon.tsx`) — never a one-off bespoke SVG component.
 
 Right-column scroll reveals in every case study use `FadeUp` (`components/ui/FadeUp.tsx`) — never a hand-rolled `motion.div`. Each comment/image is its own `<FadeUp>`; within one visual section (a comment + its image(s)), stagger children by `delay={0.08 * index}`, resetting to 0 at the start of each new section. This is standardized across Serveo, `rental-modernization` and `rental-modernization-2` — apply it identically to every future case study.
 
@@ -89,7 +89,7 @@ Transition constants `EXIT_TRANSITION` / `ENTER_TRANSITION` / `EXIT_DURATION_MS`
 `components/ui/EmbedModal.tsx` — one component, all case studies, no variants. It replaced the old zoom/pan `Lightbox`, which never worked as intended and has been deleted — do not bring it back.
 
 - An image either **opens a FigJam embed** or **has no action**. Only images given an `embedUrl` (plus `onOpenEmbed`) on `CaseImage` are clickable; every other image is a plain image with the non-clickable cursor state (`data-cursor="photo"`).
-- Hover on an image that opens the pop-up: opacity to 90%, 150ms (in sync with the "Explore" cursor). Images with no action have no hover.
+- Hover on an image that opens the pop-up: opacity to 90%, `duration-hover` (in sync with the "Explore" cursor). Images with no action have no hover.
 - **Desktop only.** Clickability is gated by `useFinePointer()` (`lib/useFinePointer.ts`, `(hover: hover) and (pointer: fine)`) — capability-based, never width-based. On touch devices images have no interaction.
 - Pop-up: `85vw × 85vh` panel on `cs-bg`, padding 4px top / 12px right, bottom and left, X button top-right (40×40 hit area, 24×24 icon), iframe fills the rest. Overlay is `pure-black` at 80%. Enter/exit: overlay and panel fade, panel scales 0.96→1 (0.25s easeOut in, 0.2s easeIn out). No comment inside the pop-up.
 - Closes via Esc, backdrop click, and X button — all three.
@@ -135,21 +135,54 @@ Always reference tokens by name.
 | `border-dark` | `#1A1A1A` | Borders on home |
 | `border-light` | `#DADADA` | Borders on case study pages |
 | `error` | `#FF3B30` | Input error state only |
+| `off-white-hover` | `off-white` at 60% | Figma: Off-White-hover |
 | `cs-bg` | `#FAF9F6` | Case study page background |
 
 Case study pages invert the palette: `cs-bg` background with black primary text.
 
-**Rules:** no gradients except the hero ambient light. No shadows, except the `shadow-comment` token on `Comment`. No border-radius on structural elements — zero, everywhere.
+**Rules:** no gradients except the hero ambient light. No shadows, except the `shadow-comment` token on `Comment` and `MobilePopup` (both per Figma). No border-radius on structural elements — zero, everywhere.
 
 ### Typography — Instrument Sans only
 
 Weights: 400 (body, metadata, nav) · 500 (row numbers, "Proof" label) · 600 (inline emphasis via `Bold`, comment leads, card sub-headings, email/LinkedIn links) · 700 ("I make products feel" — H2-Bold — and "complex"; "obvious" at 110% — H1-Bold; wordmark; section titles). No italic is currently used anywhere on the site — only the `normal` style is loaded from `next/font`.
 
-All sizes fluid via `clamp()` — never fixed px for type or layout spacing.
+**Type tokens mirror the Figma text styles 1:1 — same names, same values.** Figma (file "DS - Portfolio", LIBRARY page) is the source of truth; never invent, scale or `clamp()` a type size. Values live once, as custom properties in `app/globals.css`; `tailwind.config.ts` only maps names to them; components only use the class (`text-h3`, `text-body2`) plus a weight class.
+
+| Token | Desktop (size / line height) | Mobile (below `md`) | Letter spacing |
+|---|---|---|---|
+| `h1` | 96 / 96 | 72 / 88 (H3 values) | −0.02em |
+| `h2` | 88 / 108 | 56 / 68 (H4 values) | −0.02em |
+| `h3` | 72 / 88 | 44 / 54 (H5 values) | −0.02em |
+| `h4` | 56 / 68 | same | −0.02em |
+| `h5` | 44 / 54 | same | −0.02em |
+| `headline` | 24 / 28 | same | −0.02em |
+| `body1` | 18 / 24 | same | 0 |
+| `body2` | 16 / 24 | same | 0.08em |
+| `body3` | 14 / 20 | same | 0.04em |
+| `caption` | 11 / 14 | same | 0.16em (always uppercase) |
+
+On mobile H1–H3 each step down two levels; that mapping is declared once in `globals.css` (`@media screen(md)`) and nowhere else. Sizes are in `rem` so they respect the user's browser font-size setting.
+
+Where they're used: `h1` hero "complex"/"obvious" · `h2` hero "I make products feel" · `h3` home section titles ("Crafted, tested, improved.", "Every step shaped the next.") · `h4` case study title.
 
 ### Spacing
 
 Base-8 scale: 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64 / 72 / 80 — expressed fluidly.
+
+### Components — mirror Figma
+
+Every Figma component that exists in code is **one** shared component with the **Figma name**, built to the Figma spec — never restyled inline at the call site. `className` on these is for layout only (width, flex), never color, type or spacing.
+
+- **`PrimaryAction`** (`primary-action`) — the only primary button. `body3` regular, `pure-black` on `accent-orange`, padding 12/16 → 44px tall, square corners. Hover: 90% opacity. Disabled: `light-gray` fill, `border-dark` text.
+- **`TextInput`** (`text-input`) — `body3`, 1px `light-gray` border, no fill, 44px tall (sits flush next to `PrimaryAction`). Focus: border to `off-white` (keeps `accent-orange` to one element). Error: border and text to `error`.
+- **`TertiaryAction`** (`tertiary-action`) — `body3` regular `off-white` text link, no underline at rest. Hover: `HoverUnderline`.
+- **`HoverUnderline`** — the site's one link hover: 1px `accent-orange` underline growing from the left, 4px below the text, `duration-hover`. Used by every text link (tertiary actions, email, LinkedIn); never re-typed inline.
+- **`Tag` / `TagList`** (`pill` / `pills-container`) — caption uppercase, 1px border, padding 4/8; list gap 16px across, 8px between wrapped rows. Home and case studies use the same component.
+- **`ContactLinks`** — email + copy-to-clipboard + LinkedIn, `body2` semibold, 32px apart. One component for the home Contact section and the case study sidebar (it owns the copy state).
+- **`MobilePopup`** (`mobile-popup`) — see §6.
+- Not yet in code: `min-button` (the copy-email button keeps its current size by decision).
+
+**Themes, not copies.** A component that appears on both the dark home and the light case study takes `theme: 'dark' | 'light'` (`lib/theme.ts`) and maps it to tokens internally (`Tag`: `light-gray` on dark, `pure-black` on light; `ContactLinks`: `off-white` on dark, `pure-black` on light). Never duplicate a component per page to change its colors.
 
 ### Assets
 
@@ -164,7 +197,7 @@ System cursor hidden. The dot tracks the mouse 1:1 — its position is set direc
 - Default: 8px circle, outline, transparent fill
 - Hover clickable: 12px, filled `accent-orange`
 - Hover non-clickable: 12px, outline, transparent fill
-- Hover an image that opens the `EmbedModal` (`data-cursor="explore"`, set by `CaseImage`): the dot is replaced by an "Explore" box — `body3` regular, `pure-black` text on `accent-orange`, 12px top/bottom and 16px left/right padding, square corners, centered on the pointer. It grows from the dot (scale 0→1, 150ms); on click it shrinks to 90% for 80ms.
+- Hover an image that opens the `EmbedModal` (`data-cursor="explore"`, set by `CaseImage`): the dot is replaced by an "Explore" box — `body3` regular, `pure-black` text on `accent-orange`, 12px top/bottom and 16px left/right padding, square corners, centered on the pointer. It grows from the dot (scale 0→1, `duration-hover`); on click it shrinks to 90% for 80ms.
 
 On case study pages the outline color adapts to the light background.
 
@@ -182,6 +215,9 @@ The one exception: while `EmbedModal` is open, the native system cursor takes ov
 - **Page transition (home ↔ case study):** 1.2s total — 0.5s fade out, 0.3s hold on black, 0.4s fade in with the background transitioning black → off-white simultaneously.
 - **Scroll reveals (case study right column):** opacity 0→1, y 8→0, 0.5s easeOut, `useInView` once, 80ms stagger within a section — implemented via the shared `FadeUp` component (see 3.1), never a one-off `motion.div`. The left column never animates on scroll.
 - **Protected work unlock:** locked content fades out → container expands → unlocked content fades in → cards stagger in. Lock reverses the sequence.
+
+- **Hover — one duration, everywhere: 200ms**, via the `duration-hover` token (`--duration-hover` in `globals.css`). Every hover transition on the site uses it — buttons, cards, images, links and their underlines, tooltips, the custom cursor. Never write a hover duration by hand (`duration-150`, `duration-[300ms]`…).
+- **`MobilePopup`:** enters with the page (`ENTER_TRANSITION`, opacity 0→1 and y 16→0); exits in 0.25s easeIn (opacity →0, y →16).
 
 **Motion rules:** no cursor trails, no bounce or spring physics, no parallax beyond what's listed, no animation not specified here.
 
@@ -208,6 +244,8 @@ Current case studies:
 - **rental-modernization** — protected, and the reference pattern for everything new
 - **rental-modernization-2** — protected, second chapter of the same car-rental project ("Making every step easier")
 
+**`MobilePopup`** — mounted by `CaseStudyPageShell`, so every case study gets it. Below `md` only (`md:hidden`). Floating box 8px from the screen sides and 32px from the bottom: `pure-black`, padding 8, `shadow-comment`; title `body1` bold and text `body3`, both `off-white`; full-width `PrimaryAction` "Got it!". Shown every time a case study opens; closes on "Got it!" or the user's first scroll (it ignores the shell's own scroll reset). Copy in `docs/CONTENT.md`.
+
 ---
 
 ## 7. Known pitfalls — do not reintroduce
@@ -220,6 +258,8 @@ Current case studies:
 - **Copying the case study shell** into a new page instead of consuming it.
 - **Reading `protectedWorkAccess` directly** instead of via `hasValidAccess()`.
 - **Hardcoded hex values** anywhere in prompts or code.
+- **Inventing sizes.** A type size, a component height or a duration that isn't in Figma or in this file. The type scale and the primary button once shipped with invented fluid values that drifted from Figma.
+- **Editing `tailwind.config.ts` and judging the result on the running dev server.** Tailwind caches the config; the change only shows after the dev server restarts. `globals.css` changes do hot-reload.
 
 ---
 

@@ -3,6 +3,11 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { grantAccess, clearAccess } from '@/lib/protectedWorkAccess'
+import PrimaryAction from '@/components/ui/PrimaryAction'
+import TextInput from '@/components/ui/TextInput'
+import TertiaryAction from '@/components/ui/TertiaryAction'
+
+const MotionTextInput = motion(TextInput)
 
 interface ProtectedWorkProps {
   unlocked: boolean
@@ -98,14 +103,9 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
               <div className="w-[2px] self-stretch bg-border-dark max-md:hidden" />
 
               <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center">
-                <button
-                  type="button"
-                  onClick={handleLock}
-                  data-clickable="true"
-                  className="shrink-0 h-[clamp(36px,4vw,41px)] w-full max-w-[241px] bg-accent-orange text-pure-black font-sans font-normal text-body3 px-4 hover:opacity-90 transition-opacity duration-200"
-                >
+                <PrimaryAction onClick={handleLock} className="w-full">
                   Lock Access
-                </button>
+                </PrimaryAction>
               </div>
             </div>
           </motion.div>
@@ -143,28 +143,21 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
 
               <div className="flex flex-col items-center justify-center gap-3 min-w-0 flex-[0_1_min(100%,241px)] self-center">
                 <form onSubmit={handleUnlock} className="flex items-center gap-1 w-full max-w-[241px]">
-                  <motion.input
+                  <MotionTextInput
                     type="password"
                     placeholder="Password"
                     value={passwordInput}
                     onChange={(e) => setPasswordInput(e.target.value)}
                     disabled={isLockedOut || isLoading}
                     aria-label="NDA password"
-                    aria-invalid={Boolean(errorMessage)}
+                    invalid={Boolean(errorMessage)}
                     animate={shake ? { x: [0, -8, 8, -6, 6, -3, 3, 0] } : { x: 0 }}
                     transition={{ duration: 0.3 }}
-                    className={`flex-1 min-w-0 h-[clamp(36px,4vw,41px)] bg-surface border text-off-white font-sans font-normal text-body3 px-3 placeholder:text-light-gray focus:outline-none transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed ${
-                      errorMessage ? 'border-error' : 'border-light-gray focus:border-accent-orange'
-                    }`}
+                    className="flex-1"
                   />
-                  <button
-                    type="submit"
-                    disabled={isLockedOut || isLoading}
-                    data-clickable="true"
-                    className="shrink-0 h-[clamp(36px,4vw,41px)] bg-accent-orange text-pure-black font-sans font-normal text-body3 px-4 hover:opacity-90 transition-opacity duration-200 disabled:opacity-40 disabled:cursor-not-allowed"
-                  >
+                  <PrimaryAction type="submit" disabled={isLockedOut || isLoading}>
                     Unlock
-                  </button>
+                  </PrimaryAction>
                 </form>
 
                 {errorMessage && (
@@ -175,12 +168,7 @@ export default function ProtectedWork({ unlocked, onUnlock, onLock }: ProtectedW
 
                 <p className="flex flex-wrap items-center justify-center gap-2 font-sans font-normal text-body3 text-off-white">
                   <span>Need access?</span>
-                  <a
-                    href="#contact"
-                    className="border-b border-border-dark hover:border-accent-orange transition-colors duration-200"
-                  >
-                    Contact me.
-                  </a>
+                  <TertiaryAction href="#contact">Contact me</TertiaryAction>
                 </p>
               </div>
             </div>

@@ -126,7 +126,7 @@ export default function Hero() {
             </motion.div>
 
             {/* Tagline */}
-            <div className="font-sans text-hero-tagline">
+            <div className="font-sans text-h2">
               <motion.div className="line-1" initial={{ opacity: 0, y: 12 }}>
                 <span className="font-bold text-off-white">I make</span>
               </motion.div>
@@ -136,17 +136,17 @@ export default function Hero() {
               </motion.div>
               <motion.div className="line-3" initial={{ opacity: 0, y: 12 }}>
                 <span className="font-bold text-off-white">feel </span>
-                <span className="font-bold text-off-white text-hero-tagline-lg">
+                <span className="font-bold text-off-white text-h1">
                   obvious
                 </span>
-                <span className="font-bold text-off-white text-hero-tagline-lg">.</span>
+                <span className="font-bold text-off-white text-h1">.</span>
               </motion.div>
             </div>
 
             {/* Metadata — each column hugs its own content (like Figma), wraps as a whole when it doesn't fit */}
             <div className="hero-metadata flex flex-wrap gap-stack-lg">
               {metadata.map((col, i) => (
-                <div key={i} className="flex flex-col gap-2">
+                <div key={i} className="flex flex-col gap-6">
                   {col.map((line) => (
                     <span
                       key={line}
@@ -221,7 +221,7 @@ export default function Hero() {
 
         {/* Proof / scroll indicator — "Proof" stays static, only the arrow loops */}
         <motion.div className="scroll-ind flex flex-col items-center gap-1" initial={{ opacity: 0 }}>
-          <span className="font-sans font-medium text-body2 text-light-gray">Proof</span>
+          <span className="font-sans font-normal text-body3 text-light-gray">Proof</span>
           <motion.span
             className="font-sans font-normal text-body3 text-accent-orange inline-block"
             animate={{ y: [0, 5, 0] }}

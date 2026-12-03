@@ -31,7 +31,7 @@ export default function Work() {
         <div className="flex flex-col gap-12">
           <div className="flex flex-col gap-4">
             <FadeUp>
-              <h2 className="font-sans font-bold text-section-title text-off-white">
+              <h2 className="font-sans font-bold text-h3 text-off-white">
                 Crafted, tested, improved.
               </h2>
             </FadeUp>
@@ -49,7 +49,8 @@ export default function Work() {
                 <CaseStudyCard
                   number={cs.number}
                   title={cs.title}
-                  subtitle={`${cs.industry} · ${cs.year}`}
+                  industry={cs.industry}
+                  year={cs.year}
                   thumbnail={cs.thumbnail}
                   href={`/case-study/${cs.slug}`}
                   tags={cs.roles}
@@ -87,7 +88,8 @@ export default function Work() {
                       <CaseStudyCard
                         number={cs.number}
                         title={cs.title}
-                        subtitle={`${cs.industry} · ${cs.year}`}
+                        industry={cs.industry}
+                        year={cs.year}
                         thumbnail={cs.thumbnail}
                         href={`/case-study/${cs.slug}`}
                         tags={cs.roles}

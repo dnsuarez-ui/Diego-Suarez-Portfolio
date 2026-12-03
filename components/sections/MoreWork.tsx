@@ -34,7 +34,8 @@ export default function MoreWork({ currentSlug }: MoreWorkProps) {
               key={cs.slug}
               number={cs.number}
               title={cs.title}
-              subtitle={`${cs.industry} · ${cs.year}`}
+              industry={cs.industry}
+              year={cs.year}
               thumbnail={cs.thumbnail}
               href={`/case-study/${cs.slug}`}
               tags={cs.roles}

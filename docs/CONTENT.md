@@ -41,7 +41,7 @@ Subtitle: Products used by real people. Crafted through systems thinking, collab
 Label: `PROTECTED WORK` (lock icon)
 Title: Some projects deserve a different conversation.
 Body: Recent projects are available to potential clients and hiring teams. Access details are included in my resume, or simply get in touch.
-Actions: password input + `Unlock` · `Need access? Contact me.`
+Actions: password input + `Unlock` · `Need access? Contact me`
 
 **Unlocked state**
 Label: `ACCESS GRANTED` (lock_open_right icon)
@@ -206,6 +206,11 @@ I shipped many improvements throughout the project. These are three of the most 
 ## Shared — every case study
 
 **More work.** — block at the end of the right column. Title: *More work.* Unlocked: cards for the other case studies (title + industry · year). Locked: the same `ProtectedWork` lock/unlock UI as on home.
+
+**Mobile popup** (below `md` only):
+- Title: *This one deserves a bigger screen.*
+- Text: *Detailed screens and interactive flows are easier to explore on desktop.*
+- Button: *Got it!*
 
 ---
 

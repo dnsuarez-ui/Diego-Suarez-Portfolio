@@ -1,5 +1,15 @@
 import type { Config } from 'tailwindcss'
 
+type FontSizeToken = [fontSize: string, config: { lineHeight: string; letterSpacing: string }]
+
+/** Maps a Figma text style name to its custom properties in globals.css. */
+function typeToken(name: string): FontSizeToken {
+  return [
+    `var(--text-${name}-size)`,
+    { lineHeight: `var(--text-${name}-leading)`, letterSpacing: `var(--text-${name}-tracking)` },
+  ]
+}
+
 const config: Config = {
   content: [
     './app/**/*.{js,ts,jsx,tsx,mdx}',
@@ -17,29 +27,30 @@ const config: Config = {
         'border-dark': 'var(--color-border-dark)',
         'border-light': 'var(--color-border-light)',
         error: 'var(--color-error)',
+        'off-white-hover': 'var(--color-off-white-hover)',
       },
       fontFamily: {
         sans: ['var(--font-instrument-sans)', 'sans-serif'],
       },
+      // Type scale — names and values mirror the Figma text styles 1:1.
+      // Values live in app/globals.css (custom properties) so the mobile
+      // heading scale is declared once there; nothing here or in components
+      // ever restates a size, line height or breakpoint.
       fontSize: {
-        // Title/H1 — 96/96
-        'hero-tagline-lg': ['clamp(44px, 6.8vw, 96px)', { lineHeight: '1.0' }],
-        // Title/H2 — 88/108
-        'hero-tagline': ['clamp(40px, 6.2vw, 88px)', { lineHeight: '1.227' }],
-        // Title/H3 — section titles
-        'section-title': ['clamp(32px, 4vw, 56px)', { lineHeight: '1.222' }],
-        // Title/Headline — 24/28
-        headline: ['clamp(18px, 1.6vw, 24px)', { letterSpacing: '-0.02em', lineHeight: '1.167' }],
-        // Paragraph/Body1 — body copy
-        body1: ['clamp(15px, 1.2vw, 17px)', { letterSpacing: '-0.02em', lineHeight: '1.75' }],
-        // Paragraph/Body2 — metadata, fixed 13px
-        body2: ['13px', { letterSpacing: '0.08em', lineHeight: '1.5' }],
-        // Paragraph/Body3 — 14/20, letter-spacing now 0.04em (was -0.02em)
-        body3: ['clamp(13px, 0.93vw, 14px)', { letterSpacing: '0.04em', lineHeight: '1.429' }],
-        // Paragraph/Caption — labels and tags, fixed 11px
-        caption: ['11px', { letterSpacing: '0.12em', lineHeight: '1.273' }],
-        // Contact headline
-        'contact-headline': ['clamp(48px, 8vw, 96px)', { lineHeight: '1.0' }],
+        h1: typeToken('h1'),
+        h2: typeToken('h2'),
+        h3: typeToken('h3'),
+        h4: typeToken('h4'),
+        h5: typeToken('h5'),
+        headline: typeToken('headline'),
+        body1: typeToken('body1'),
+        body2: typeToken('body2'),
+        body3: typeToken('body3'),
+        caption: typeToken('caption'),
+      },
+      transitionDuration: {
+        // Every hover transition on the site — one value, see globals.css.
+        hover: 'var(--duration-hover)',
       },
       spacing: {
         'section-x': 'clamp(24px, 6.5vw, 96px)',
