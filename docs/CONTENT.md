@@ -125,7 +125,7 @@ All work shown is real project work. No portfolio recreations.
 
 **Card thumbnail:** `/public/images/case-study/serveo/serveo-thumb.webp`
 
-> Every comment opens with a lead that ends in a colon. Lead and body are both Body-3 Regular — no bold inside comments. One exception: Case Study 04's comment ends in a bold call to action. The comment header ("**Diego Suarez** / Digital Product Design") is part of the `Comment` component, not page copy.
+> A comment may open with a lead that ends in a colon, or go straight into its text — the lead is optional. Lead and body are both Body-3 Regular — no bold inside comments. One exception: Case Study 04's comment ends in a bold call to action. The comment header ("**Diego Suarez** / Digital Product Design") is part of the `Comment` component, not page copy.
 
 ---
 
@@ -244,6 +244,43 @@ All work shown is real project work. No portfolio recreations.
 Static Colors, the same in every tab: `--bg-light` #FAFAFA · `--text-light-primary` #383838 · `--text-light-secondary` #4A4A4A
 
 **Card thumbnail:** `/public/images/case-study/every-brand/every-brand-thumb.webp`
+
+---
+
+## Case Study 05 — A better starting point for the day
+
+**Status:** Protected. Guarded on mount.
+**Route:** `/case-study/dairy-farm`
+
+| | |
+|---|---|
+| Title | A better starting point for the day |
+| Meta | Agriculture Technology · Dairy Farming · SaaS · B2B · 2026 |
+| Roles | UX/UI DESIGN · PRODUCT DESIGN · USER RESEARCH |
+| Tools | Figma · FigJam |
+
+**Overview**
+
+I redesigned the landing page of an **established farm management platform**. The existing page offered little value beyond announcements and fixed shortcuts, leaving users to navigate the platform to find the information they needed.
+
+Rather than building a complex dashboard, I focused on **key data, personalized shortcuts, and daily activities**. The goal was to give farmers a quick overview of their operation without adding unnecessary loading time or major backend changes.
+
+Working with Product, Customer Support, developers, and farm users, I validated ideas and balanced user needs with technical constraints to **create a lightweight, familiar, and more useful experience**.
+
+All work shown is real project work. No portfolio recreations.
+
+*Bold spans use `Bold` (Body-3-Semibold): established farm management platform · key data, personalized shortcuts, and daily activities · create a lightweight, familiar, and more useful experience*
+
+**Image sections** (right column, in order — every image opens its FigJam embed)
+
+| # | Asset | Comment |
+|---|---|---|
+| 1 | `dairy-farm-old-page` | — none — |
+| 2 | `dairy-farm-wireframes` | I used low- and mid-fidelity wireframes to explore ideas and review them with Product and Customer Support. We iterated together until we found a direction worth taking further. *(no lead)* |
+| 3 | `dairy-farm-new-page` | Testing and refinement: I turned the wireframes into a testable design and reviewed it with farm users, refining the layout, key data, shortcuts, and daily activities based on their feedback. |
+| 4 | `dairy-farm-flow` | Personalized access: Users can customize shortcuts around their daily workflows. Drawers provide a quick look at key data, with direct access to the relevant sections when they need more detail. |
+
+**Card thumbnail:** `/public/images/case-study/dairy-farm/dairy-farm-thumb.webp`
 
 ---
 
