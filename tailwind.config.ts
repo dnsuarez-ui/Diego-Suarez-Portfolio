@@ -48,6 +48,10 @@ const config: Config = {
         'stack-lg': 'clamp(32px, 4vw, 58px)',
         'stack-md': 'clamp(24px, 4vw, 40px)',
       },
+      boxShadow: {
+        // Figma-style comment — x0 y2 blur8, pure-black at 10%
+        comment: '0 2px 8px color-mix(in srgb, var(--color-pure-black) 10%, transparent)',
+      },
     },
   },
   plugins: [],
