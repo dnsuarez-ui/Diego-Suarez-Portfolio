@@ -138,7 +138,7 @@ Always reference tokens by name.
 
 Case study pages invert the palette: `cs-bg` background with black primary text.
 
-**Rules:** no gradients except the hero ambient light. No shadows. No border-radius on structural elements — zero, everywhere.
+**Rules:** no gradients except the hero ambient light. No shadows, except the `shadow-comment` token on `Comment`. No border-radius on structural elements — zero, everywhere.
 
 ### Typography — Instrument Sans only
 
