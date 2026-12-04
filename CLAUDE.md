@@ -171,7 +171,7 @@ Where they're used: `h1` hero "complex"/"obvious" · `h2` hero "I make products 
 
 Base-8 scale: 8 / 12 / 16 / 24 / 32 / 40 / 48 / 56 / 64 / 72 / 80 — expressed fluidly.
 
-Home side margin (`section-x`, value in `--section-x` in `globals.css`): **12px below `md`**, fluid `clamp(24px, 6.5vw, 96px)` from `md` up.
+Side margin (`section-x`, value in `--section-x` in `globals.css`): **12px below `md` on every page** — home and case studies (header and content use `max-md:px-section-x`). From `md` up: home is fluid `clamp(24px, 6.5vw, 96px)`, case studies keep 24px.
 
 ### Components — mirror Figma
 
@@ -199,7 +199,9 @@ Every Figma component that exists in code is **one** shared component with the *
 
 ### Custom cursor — one system, whole site
 
-System cursor hidden. The dot tracks the mouse 1:1 — its position is set directly on every `mousemove`, with no lerp or smoothing.
+Devices with a mouse or trackpad only — gated by `useFinePointer()`, the same capability check as every other pointer-dependent behavior. Tablets (even with a trackpad) and phones keep their system pointer. The dot tracks the mouse 1:1 — its position is set directly on every mouse `pointermove`, with no lerp or smoothing.
+
+The system cursor is hidden **only while the custom cursor is drawn**: `CustomCursor` sets `data-custom-cursor` on `<html>` and `globals.css` keys off it, so there is never a moment with no cursor. Before the first mouse move the system cursor shows. On touchscreen laptops a touch or pen input (`pointerType`) hides the dot and hands back to the system cursor until the mouse moves again.
 
 - Default: 8px circle, outline, transparent fill
 - Hover clickable: 12px, filled `accent-orange`

@@ -130,11 +130,17 @@ body {
   outline-offset: 2px;
 }
 
-/* Pseudo-elements can't go inside :is(), so each selector is spelled out. */
-html:not([data-system-cursor]),
-html:not([data-system-cursor]) *,
-html:not([data-system-cursor]) *::before,
-html:not([data-system-cursor]) *::after {
+/*
+ * System cursor hidden only while CustomCursor is drawn (data-custom-cursor,
+ * set by components/ui/CustomCursor.tsx) and not handed back by
+ * useSystemCursor. Anywhere else — tablets, touch, before the first mouse
+ * move — the system cursor stays, so there's never a moment with none.
+ * Pseudo-elements can't go inside :is(), so each selector is spelled out.
+ */
+html[data-custom-cursor]:not([data-system-cursor]),
+html[data-custom-cursor]:not([data-system-cursor]) *,
+html[data-custom-cursor]:not([data-system-cursor]) *::before,
+html[data-custom-cursor]:not([data-system-cursor]) *::after {
   cursor: none !important;
 }
 
