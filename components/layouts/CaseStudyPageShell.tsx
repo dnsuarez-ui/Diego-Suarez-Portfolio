@@ -91,7 +91,7 @@ export default function CaseStudyPageShell({
         entered ? 'bg-cs-bg' : 'bg-pure-black'
       }`}
     >
-      <header className="fixed top-0 left-0 right-0 z-50 flex h-[var(--case-study-header-height)] items-center bg-cs-bg px-6">
+      <header className="fixed top-0 left-0 right-0 z-50 flex h-[var(--case-study-header-height)] items-center bg-cs-bg px-6 max-md:px-section-x">
         <Link href="/" onClick={handleBackClick} className="flex items-center gap-2 font-sans text-body3 text-pure-black">
           <Icon name="arrow-left" className="h-[1em] w-[1em]" />
           <span className="font-bold">Diego Suarez</span>

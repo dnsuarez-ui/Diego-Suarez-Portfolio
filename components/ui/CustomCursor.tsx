@@ -1,6 +1,7 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useFinePointer } from '@/lib/useFinePointer'
 
 type CursorState = 'default' | 'photo' | 'interactive' | 'explore'
 type DotState = Exclude<CursorState, 'explore'>
@@ -33,21 +34,45 @@ const EXPLORE_CLICK_SCALE_CLASS = 'scale-90'
 
 const CLICK_DURATION = 80
 
+/**
+ * Attribute set on <html> while the custom cursor is drawn. globals.css hides
+ * the system cursor only under this exact attribute name — keep both in sync —
+ * so there is never a moment with no cursor on screen.
+ */
+const CUSTOM_CURSOR_ATTRIBUTE = 'data-custom-cursor'
+
 export default function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null)
   const [state, setState] = useState<CursorState>('default')
   const [clicking, setClicking] = useState(false)
-  const [isTouch, setIsTouch] = useState(false)
   const [visible, setVisible] = useState(true)
-
-  useLayoutEffect(() => {
-    setIsTouch(window.matchMedia('(pointer: coarse)').matches)
-  }, [])
+  // Devices with a mouse or trackpad get the custom cursor — the same
+  // capability check as every other pointer-dependent behavior. Tablets
+  // keep their own system pointer.
+  const isFinePointer = useFinePointer()
+  // Whether the last input was the mouse. Starts false so the system cursor
+  // stays until the first mouse move puts the dot under it; a touch or pen
+  // (touchscreen laptops) hands back to the system cursor until the mouse
+  // moves again.
+  const [usingMouse, setUsingMouse] = useState(false)
+  const active = isFinePointer && usingMouse
 
   useEffect(() => {
-    if (isTouch) return
+    if (!active) return
+    const root = document.documentElement
+    root.setAttribute(CUSTOM_CURSOR_ATTRIBUTE, '')
+    return () => root.removeAttribute(CUSTOM_CURSOR_ATTRIBUTE)
+  }, [active])
 
-    const onMove = (e: MouseEvent) => {
+  useEffect(() => {
+    if (!isFinePointer) return
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') {
+        setUsingMouse(false)
+        return
+      }
+      setUsingMouse(true)
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`
       }
@@ -63,30 +88,36 @@ export default function CustomCursor() {
       }
     }
 
-    const onDown = () => {
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') {
+        setUsingMouse(false)
+        return
+      }
       setClicking(true)
       window.setTimeout(() => setClicking(false), CLICK_DURATION)
     }
 
-    const onWindowMouseOut = (e: MouseEvent) => {
-      if (!e.relatedTarget) setVisible(false)
+    const onWindowOut = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && !e.relatedTarget) setVisible(false)
     }
-    const onWindowMouseOver = () => setVisible(true)
+    const onWindowOver = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse') setVisible(true)
+    }
 
-    window.addEventListener('mousemove', onMove)
-    window.addEventListener('mousedown', onDown)
-    window.addEventListener('mouseout', onWindowMouseOut)
-    window.addEventListener('mouseover', onWindowMouseOver)
+    window.addEventListener('pointermove', onMove)
+    window.addEventListener('pointerdown', onDown)
+    window.addEventListener('pointerout', onWindowOut)
+    window.addEventListener('pointerover', onWindowOver)
 
     return () => {
-      window.removeEventListener('mousemove', onMove)
-      window.removeEventListener('mousedown', onDown)
-      window.removeEventListener('mouseout', onWindowMouseOut)
-      window.removeEventListener('mouseover', onWindowMouseOver)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerdown', onDown)
+      window.removeEventListener('pointerout', onWindowOut)
+      window.removeEventListener('pointerover', onWindowOver)
     }
-  }, [isTouch])
+  }, [isFinePointer])
 
-  if (isTouch) return null
+  if (!isFinePointer) return null
 
   const isExplore = state === 'explore'
   const dotState: DotState = isExplore ? 'default' : state
@@ -100,7 +131,7 @@ export default function CustomCursor() {
       className={[
         'fixed top-0 left-0 z-[9999] pointer-events-none',
         BLEND_CLASSES[state],
-        visible ? 'opacity-100' : 'opacity-0',
+        visible && usingMouse ? 'opacity-100' : 'opacity-0',
       ].join(' ')}
       style={{ transform: 'translate(-100px, -100px)' }}
     >
